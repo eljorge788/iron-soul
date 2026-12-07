@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Iron Soul</title>
+<meta name="description" content="Daily Reading, Prayer and Journal. A sister app to Arc & Iron and Iron Canteen.">
+<meta name="theme-color" content="#1B2328">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Iron Soul">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, direct, honest about brokenness, grounded in grace. "To be changed by Christ, to love like Christ."
+   IDEA: a daily rhythm forged in steel, lit by a candle: Reading, Prayer, Journal, each optional.
+   COLOUR and TYPE: the sister apps' steel ground with a warm candle-gold accent; Oswald for titles and numbers,
+   Inter for the interface, Source Serif for Scripture and prayers so the words to dwell on read like a page.
+   LAYOUT: one column, thumb-friendly, bottom tab bar like Arc & Iron and Iron Canteen. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#eef1f2,#12181c);--card:light-dark(#ffffff,#1B2328);--ink:light-dark(#17222a,#e8eef1);--mute:light-dark(#5b6b76,#93a3ad);--line:light-dark(#d5dde1,#2b3840);
+  --gold:#e0a84a;--gold-ink:light-dark(#8a5a12,#f0c477);--gold-soft:light-dark(#f7ecd8,#3a3020);--ok:#22a96f;--steel:#a9b6bf;
+  --serif:"Source Serif 4",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(env(safe-area-inset-bottom) + 76px)}
+h1,h2,h3,.num{font-family:Oswald,Impact,system-ui,sans-serif;letter-spacing:.01em}
+.top{background:radial-gradient(120% 90% at 85% 0%,#3a3426 0%,#1B2328 62%);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) max(5vw,16px) 22px}
+.wrap{max-width:720px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand h1{font-size:24px;margin:0;font-weight:600}
+.brand .date{margin-left:auto;color:#c3ccd2;font-size:14px;text-align:right}
+.mission{color:#d9c39b;font-size:14px;margin:10px 0 0;font-style:italic;font-family:var(--serif)}
+.hero{margin-top:16px}
+.eyebrow{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#d9c39b}
+.hero h2{font-size:clamp(28px,8vw,40px);margin:4px 0 6px;font-weight:600;line-height:1.1;color:#fff}
+.hero .sub{color:#c3ccd2;font-size:15px}
+.steps{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.step{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.step.done{background:var(--gold);color:#2a1d05;border-color:var(--gold)}
+.step svg{width:16px;height:16px}
+.band{padding:18px max(5vw,16px) 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card+.card{margin-top:12px}
+.card h3{font-size:20px;margin:0;font-weight:500;display:flex;align-items:center;gap:8px}
+.card h3 svg{width:22px;height:22px;stroke:var(--gold-ink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.card h3 .tag{margin-left:auto}
+.ref{font-weight:600;color:var(--gold-ink);margin:10px 0 4px}
+.verse{font-family:var(--serif);font-size:20px;line-height:1.45;margin:0 0 4px}
+.ver{font-size:12px;color:var(--mute);margin:0 0 10px}
+.prose p{margin:10px 0;font-family:var(--serif);font-size:17px;line-height:1.6}
+.quote{border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin:12px 0;font-family:var(--serif);font-style:italic;font-size:17px}
+.quote span{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:13px;color:var(--mute);margin-top:4px}
+.prayer{font-family:var(--serif);font-size:18px;line-height:1.6;margin:10px 0}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{background:var(--gold);color:#2a1d05;border:0}
+.ghost{background:transparent}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.row .grow{flex:1 1 auto}
+.donebtn[aria-pressed=true]{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+textarea,input,select{font:16px Inter,sans-serif;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical;font-family:var(--serif);font-size:17px;line-height:1.5}
+input,select{min-height:44px}
+label.q{display:block;font-weight:600;margin:12px 0 6px;font-family:var(--serif);font-size:18px;line-height:1.4}
+.saved{font-size:13px;color:var(--mute);min-height:1.2em;margin-top:4px}
+.further{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px;border-radius:12px;background:var(--gold-soft)}
+.further input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--gold)}
+.further b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold-ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.seg button{flex:1 1 0;padding:8px 10px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--gold);color:#2a1d05;border-color:var(--gold)}
+.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,var(--gold) 20%,transparent);color:var(--gold-ink);font-family:Inter,sans-serif}
+.tag.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.tag.draft{background:color-mix(in srgb,var(--steel) 25%,transparent);color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0}
+.empty{color:var(--mute);margin:0}
+.complete{text-align:center;padding:22px 16px}
+.complete svg{width:56px;height:56px}
+.complete h3{justify-content:center;font-size:24px;margin-top:6px}
+.plist{list-style:none;margin:8px 0 0;padding:0}
+.plist li{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.plist li:last-child{border:0}
+.plist li span{flex:1}
+.plist li.ans span{color:var(--mute);text-decoration:line-through}
+.plist button{min-height:36px;padding:4px 10px;font-size:14px}
+.prog{display:grid;gap:12px}
+.prog .card h3{font-size:22px}
+.meta{font-size:13px;color:var(--mute);margin:2px 0 8px}
+.bar{height:8px;border-radius:9px;background:color-mix(in srgb,var(--gold) 16%,var(--card));overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.art{height:96px;border-radius:12px;margin:-4px -4px 12px;background:#1B2328;overflow:hidden}
+.art svg{width:100%;height:100%}
+details.wk{border-top:1px solid var(--line);padding:4px 0}
+details.wk>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:600;gap:8px}
+details.wk>summary::-webkit-details-marker{display:none}
+.dlist{list-style:none;margin:0 0 8px;padding:0}
+.dlist li{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:15px}
+.dlist li button{min-height:34px;padding:4px 10px;font-size:13px;margin-left:auto}
+.chk{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:inline-grid;place-items:center}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.chk.on::after{content:"";width:8px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.runs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px}
+.runs button{flex:none;font-size:14px;min-height:38px;padding:6px 12px;background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}
+.runs button[aria-pressed=true]{background:#fff;color:#1B2328}
+.jlist{list-style:none;margin:0;padding:0}
+.jlist>li{border-bottom:1px solid var(--line);padding:12px 0}
+.jlist>li:last-child{border:0}
+.jlist .d{font-size:13px;color:var(--mute)}
+.jlist .t{font-weight:600}
+.jlist .a{font-family:var(--serif);font-size:16px;margin:6px 0 0;white-space:pre-wrap}
+.jlist .jq{font-size:14px;color:var(--mute);margin:6px 0 0;font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:color-mix(in srgb,var(--gold) 8%,var(--card));border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.stat .num{font-size:34px;line-height:1.1;display:block}
+.stat span:last-child{font-size:13px;color:var(--mute)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:6px;justify-items:center;text-align:center}
+.badge svg{width:60px;height:60px}
+.badge b{font-size:15px;line-height:1.2}
+.badge p{margin:0;font-size:13px;color:var(--mute);line-height:1.35}
+.badge .when{font-size:12px;color:var(--gold-ink);font-weight:600}
+.badge.locked svg{filter:grayscale(1);opacity:.35}
+.badge.locked b{color:var(--mute)}
+.badge .pbar{width:100%;height:6px;border-radius:9px;background:color-mix(in srgb,var(--gold) 14%,var(--card));overflow:hidden}
+.badge .pbar i{display:block;height:100%;background:var(--gold)}
+.badge .pt{font-size:12px;color:var(--mute)}
+details.set{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px}
+details.set>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+details.set>summary::-webkit-details-marker{display:none}
+details.set>summary::after{content:"+";font-size:22px;color:var(--mute)}
+details.set[open]>summary::after{content:"–"}
+.setb{padding:0 16px 16px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.toggle:last-child{border:0}
+.toggle small{display:block;color:var(--mute);font-size:13px}
+.toggle input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--gold)}
+.partner{display:flex;align-items:center;gap:12px}
+.partner .pi{width:40px;height:40px;border-radius:10px;flex:none;display:grid;place-items:center;background:#1B2328}
+.partner .pi svg{width:24px;height:24px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.partner div{flex:1}
+.partner small{display:block;color:var(--mute);font-size:13px}
+.ptitle{font-size:28px;margin:0;padding:calc(env(safe-area-inset-top) + 18px) max(5vw,16px) 0;max-width:720px;margin-inline:auto;font-weight:600}
+.view[hidden]{display:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:light-dark(rgba(255,255,255,.96),rgba(18,24,28,.96));border-top:1px solid var(--line);padding:6px max(2vw,6px) calc(env(safe-area-inset-bottom) + 6px);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tabs button{border:0;background:transparent;flex-direction:column;gap:2px;font-size:12px;font-weight:600;color:var(--mute);min-height:54px;padding:4px 2px;border-radius:12px}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected=true]{color:var(--gold-ink);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%) translateY(200%);background:#1B2328;color:#fff;padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:15px;z-index:9;max-width:92vw;visibility:hidden}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+footer{padding:22px max(5vw,16px) 30px;color:var(--mute);font-size:13px;max-width:720px;margin:0 auto}
+footer p{margin:6px 0}
+@media(prefers-reduced-motion:no-preference){.toast{transition:transform .25s ease}}
+</style>
+</head>
+<body>
+
+<!-- TODAY -->
+<div class="view" id="v-today">
+<header class="top"><div class="wrap">
+  <div class="brand"><img src="icons/icon-192.png" alt=""><h1>Iron Soul</h1><div class="date" id="date"></div></div>
+  <div class="runs" id="runs" role="group" aria-label="Your programs"></div>
+  <div class="hero" id="hero"></div>
+</div></header>
+<main class="wrap" id="todayBody"></main>
+</div>
+
+<!-- PROGRAMS -->
+<div class="view" id="v-programs" hidden>
+<h1 class="ptitle">Programs</h1>
+<main class="wrap"><section class="band prog" id="progs"></section></main>
+</div>
+
+<!-- JOURNAL -->
+<div class="view" id="v-journal" hidden>
+<h1 class="ptitle">Journal</h1>
+<main class="wrap">
+  <section class="band"><div class="card">
+    <h3><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Prayer list</h3>
+    <p class="note" style="margin-top:4px">The people and needs you're praying for. Mark a prayer answered to remember what God has done.</p>
+    <div class="row"><input id="pAdd" class="grow" maxlength="140" placeholder="Add someone or something to pray for" aria-label="New prayer"><button type="button" class="go" id="pAddBtn">Add</button></div>
+    <ul class="plist" id="pList"></ul>
+    <details class="wk" id="pAnsWrap"><summary>Answered prayers <span class="tag ok" id="pAnsN">0</span></summary><ul class="plist" id="pAns"></ul></details>
+  </div></section>
+  <section class="band"><div class="card">
+    <h3><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg>Past days</h3>
+    <ul class="jlist" id="jList"></ul>
+  </div></section>
+</main>
+</div>
+
+<!-- AWARDS -->
+<div class="view" id="v-awards" hidden>
+<h1 class="ptitle">Awards</h1>
+<main class="wrap">
+  <section class="band"><div class="stats" id="stats"></div></section>
+  <section class="band"><div class="badges" id="badges"></div></section>
+</main>
+</div>
+
+<!-- SETTINGS -->
+<div class="view" id="v-set" hidden>
+<h1 class="ptitle">Settings</h1>
+<main class="wrap"><section class="band">
+  <details class="set" open><summary>Your daily time</summary><div class="setb">
+    <p class="note" style="margin-top:0">Each part is optional. Your streak counts the parts you have turned on.</p>
+    <label class="toggle"><span>Reading<small>The passage, a short reflection and a quote from the sermon</small></span><input type="checkbox" data-part="read"></label>
+    <label class="toggle"><span>Prayer<small>A guided prayer, Lectio 365, and your prayer list</small></span><input type="checkbox" data-part="pray"></label>
+    <label class="toggle"><span>Journal<small>One question to answer, and a Take it further step</small></span><input type="checkbox" data-part="journal"></label>
+    <p style="margin:14px 0 0;font-weight:600">Length</p>
+    <div class="seg" id="lenSeg"><button type="button" data-len="quick">Quick · 5 min</button><button type="button" data-len="std">Standard · 10</button><button type="button" data-len="deep">Deep · 20</button></div>
+    <p class="note" id="lenNote"></p>
+  </div></details>
+  <details class="set"><summary>Prayer</summary><div class="setb">
+    <p class="note" style="margin-top:0">The Grove prays through Scripture together every day with the free Lectio 365 app. Use it here, use Iron Soul's prayers, or have both on hand.</p>
+    <div class="seg" id="praySeg"><button type="button" data-pm="own">Iron Soul</button><button type="button" data-pm="lectio">Lectio 365</button><button type="button" data-pm="both">Both</button></div>
+  </div></details>
+  <details class="set"><summary>Bible version</summary><div class="setb">
+    <p class="note" style="margin-top:0">"Read the whole passage" opens Bible Gateway in this version. Verses quoted in the app keep the version they were quoted from.</p>
+    <select id="verSel" aria-label="Bible version"><option>ESV</option><option>NIV</option><option>NLT</option><option>CSB</option><option>NKJV</option><option>KJV</option><option>MSG</option></select>
+  </div></details>
+  <details class="set"><summary>Arc &amp; Iron and Iron Canteen</summary><div class="setb">
+    <label class="toggle"><span>Show partner cards on Today<small>Today's water and a link to your workout, under your daily time</small></span><input type="checkbox" id="partners"></label>
+    <p class="note">Iron Soul reads Iron Canteen's progress when both are opened in the same browser. Apps added to an iPhone home screen keep separate storage, so there the cards show links only.</p>
+  </div></details>
+  <details class="set"><summary>Theme</summary><div class="setb">
+    <div class="seg" id="themeSeg"><button type="button" data-th="auto">Match phone</button><button type="button" data-th="light">Light</button><button type="button" data-th="dark">Dark</button></div>
+  </div></details>
+  <details class="set"><summary>Back up your data</summary><div class="setb">
+    <p class="note" style="margin-top:0">Everything stays on this phone, including your journal. Save a backup file to move it to another phone or keep it safe. Restoring adds to what's here; nothing is deleted.</p>
+    <div class="row"><button type="button" id="bkSave">Save a backup</button><label class="btn">Restore a backup<input type="file" id="bkLoad" accept="application/json,.json" hidden></label></div>
+    <div class="note" id="bkMsg" role="status"></div>
+  </div></details>
+  <details class="set"><summary>Add to your home screen</summary><div class="setb">
+    <p class="note" style="margin-top:0"><b>iPhone:</b> in Safari tap Share, then Add to Home Screen.<br><b>Android:</b> in Chrome tap the menu, then Add to Home screen or Install app.<br>It works offline once added.</p>
+  </div></details>
+</section></main>
+</div>
+
+<footer>
+  <p><i>To be changed by Christ, to love like Christ.</i></p>
+  <p>Content comes from The Church at Pleasant Grove's sermon series and discussion guides. Scripture quotations are marked with their version: ESV (Crossway), NIV (Biblica), NLT (Tyndale House). Full passages open on Bible Gateway.</p>
+  <p>Sister apps: <a href="../arc-and-iron/">Arc &amp; Iron</a> · <a href="../Iron-canteen/">Iron Canteen</a></p>
+</footer>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button type="button" role="tab" data-tab="today" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M12 3c1.5 2 2.5 3.2 2.5 4.8A2.5 2.5 0 0 1 12 10.3a2.5 2.5 0 0 1-2.5-2.5C9.5 6.2 10.5 5 12 3z"/><rect x="8" y="12" width="8" height="9" rx="1.5"/></svg>Today</button>
+  <button type="button" role="tab" data-tab="programs" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h12v15"/><path d="M4 19a2 2 0 0 0 2 2h12v-4H6a2 2 0 0 0-2 2z"/><path d="M12 7v6M9 10h6"/></svg>Programs</button>
+  <button type="button" role="tab" data-tab="journal" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Journal</button>
+  <button type="button" role="tab" data-tab="awards" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>Awards</button>
+  <button type="button" role="tab" data-tab="set" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</button>
+</nav>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button type="button" id="toastU" hidden>Undo</button></div>
+
+<script src="content/your-friend-god.js"></script>
+<script src="content/advent-2026.js"></script>
+<script>
+{
+/* ---------- storage ----------
+   ironsoul = {v:1, set:{parts:{read,pray,journal}, len, pm, ver, partners, theme},
+     runs:[{rid, pid, start, pos}], cur: rid, ended:[{rid, pid, start, end}],
+     ent:{"pid:idx": {read, pray, journal, go (timestamps), ja, ja2 (journal text), date (YYYY-MM-DD the day was finished), done}},
+     prayers:[{id, t, ts, ans}], ach:{id: ts}}
+   Keep these shapes backward compatible: never rename a key, never drop a program id or reorder a program's days. */
+const KEY='ironsoul';
+const DEF_SET={parts:{read:true,pray:true,journal:true},len:'std',pm:'both',ver:'ESV',partners:false,theme:'auto'};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+const FIRST_RUN=!S;
+if(!S||typeof S!=='object')S={};
+const norm=()=>{
+  S.v=1;
+  S.set=Object.assign({},DEF_SET,S.set||{});
+  S.set.parts=Object.assign({},DEF_SET.parts,S.set.parts||{});
+  S.runs=Array.isArray(S.runs)?S.runs:[];
+  S.ended=Array.isArray(S.ended)?S.ended:[];
+  S.ent=S.ent&&typeof S.ent==='object'?S.ent:{};
+  S.prayers=Array.isArray(S.prayers)?S.prayers:[];
+  S.ach=S.ach&&typeof S.ach==='object'?S.ach:{};
+};
+norm();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this phone. Storage may be full.')}};
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayK=()=>key(new Date());
+const kDate=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtK=k=>kDate(k).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const PROGS=(window.IS_PROGRAMS||[]);
+const P=id=>PROGS.find(p=>p.id===id);
+// flatten a program into its days, in order; idx is permanent for a program
+const flat=p=>{const out=[];(p.weeks||[]).forEach((w,wi)=>(w.days||[]).forEach((d,di)=>out.push({...d,wi,di,week:w,n:w.days.length})));return out};
+const FLAT={};const F=pid=>FLAT[pid]||(FLAT[pid]=P(pid)?flat(P(pid)):[]);
+const eKey=(pid,i)=>pid+':'+i;
+const ent=(pid,i)=>S.ent[eKey(pid,i)];
+const entW=(pid,i)=>S.ent[eKey(pid,i)]||(S.ent[eKey(pid,i)]={});
+const PARTS=['read','pray','journal'];
+const onParts=()=>PARTS.filter(p=>S.set.parts[p]);
+const bgLink=(ref)=>'https://www.biblegateway.com/passage/?search='+encodeURIComponent(ref)+'&version='+encodeURIComponent(S.set.ver);
+const LECTIO='https://lectio365.com/';
+const applyTheme=()=>{const t=S.set.theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme};
+
+/* ---------- runs ---------- */
+const run=()=>S.runs.find(r=>r.rid===S.cur)||S.runs[0];
+const nextIdx=r=>{const f=F(r.pid);for(let i=0;i<f.length;i++){const e=ent(r.pid,i);if(!e||!e.done)return i}return f.length};
+const doneCount=pid=>F(pid).filter((_,i)=>{const e=ent(pid,i);return e&&e.done}).length;
+const startProg=pid=>{
+  const ex=S.runs.find(r=>r.pid===pid);if(ex){S.cur=ex.rid;save();showTab('today');return}
+  const r={rid:uid(),pid,start:todayK()};S.runs.push(r);S.cur=r.rid;view=null;save();showTab('today');toast('Started '+P(pid).name);
+};
+const endRun=rid=>{const i=S.runs.findIndex(r=>r.rid===rid);if(i<0)return;const r=S.runs[i];S.ended.unshift({rid:r.rid,pid:r.pid,start:r.start,end:todayK(),done:doneCount(r.pid)>=F(r.pid).length});S.runs.splice(i,1);if(S.cur===rid)S.cur=S.runs[0]&&S.runs[0].rid;save()};
+// which day Today shows: one you worked on today in this program, else the next one not done
+let view=null; // {pid, idx} when the person opened a specific day
+const shownIdx=r=>{
+  if(view&&view.pid===r.pid)return view.idx;
+  const f=F(r.pid),tk=todayK();
+  for(let i=f.length-1;i>=0;i--){const e=ent(r.pid,i);if(e&&(e.date===tk||e.touched===tk))return i}
+  return nextIdx(r);
+};
+
+/* ---------- completing ---------- */
+const isDone=(e)=>{const on=onParts();return on.length>0&&on.every(p=>e&&e[p])};
+const mark=(pid,i,part)=>{
+  const e=entW(pid,i),was=!!e.done;
+  if(e[part])delete e[part];else e[part]=Date.now();
+  e.touched=todayK();
+  if(isDone(e)){if(!e.done){e.done=Date.now();e.date=todayK()}}
+  else if(e.done&&!PARTS.some(p=>e[p])){delete e.done;delete e.date}
+  save();
+  const r=S.runs.find(x=>x.pid===pid);
+  if(!was&&e.done){
+    if(r&&nextIdx(r)>=F(pid).length){toast('You finished '+P(pid).name+'!');}
+    else toast('Day complete. See you tomorrow.');
+  }
+  render();
+};
+
+/* ---------- streaks ---------- */
+const doneDates=()=>{const s=new Set();Object.values(S.ent).forEach(e=>{if(e&&e.done&&e.date)s.add(e.date)});return s};
+const streakInfo=()=>{
+  const s=doneDates();let cur=0;const d=new Date();
+  if(!s.has(key(d)))d.setDate(d.getDate()-1); // today unfinished doesn't break it
+  while(s.has(key(d))){cur++;d.setDate(d.getDate()-1)}
+  const all=[...s].sort();let best=0,run_=0,prev=null;
+  all.forEach(k=>{const t=kDate(k);if(prev&&(t-prev)/864e5<1.5)run_++;else run_=1;best=Math.max(best,run_);prev=t});
+  return{cur,best,days:s.size};
+};
+
+/* ---------- art ---------- */
+const ART={
+  well:`<svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3942"/><stop offset="1" stop-color="#1B2328"/></linearGradient></defs><rect width="400" height="96" fill="url(#gw)"/><circle cx="330" cy="26" r="14" fill="#e0a84a" opacity=".85"/><path d="M0 80h400v16H0z" fill="#141b20"/><rect x="170" y="52" width="60" height="30" rx="3" fill="#56636c"/><path d="M170 60h60M170 70h60" stroke="#3d4850"/><path d="M176 52V26M224 52V26M168 26h64" stroke="#a9b6bf" stroke-width="4" stroke-linecap="round"/><path d="M200 26v14" stroke="#a9b6bf" stroke-width="2"/><path d="M193 40h14v9h-14z" fill="#8a6a46"/><path d="M60 86q20-8 40 0t40 0" stroke="#3ec3ef" stroke-width="2" fill="none" opacity=".5"/></svg>`,
+  candle:`<svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMid slice"><rect width="400" height="96" fill="#1B2328"/><circle cx="200" cy="30" r="40" fill="#e0a84a" opacity=".12"/><circle cx="200" cy="30" r="22" fill="#e0a84a" opacity=".18"/><g fill="#a9b6bf"><rect x="120" y="50" width="18" height="40" rx="2"/><rect x="166" y="44" width="18" height="46" rx="2"/><rect x="216" y="44" width="18" height="46" rx="2"/><rect x="262" y="50" width="18" height="40" rx="2"/></g><g fill="#e0a84a"><path d="M129 38c4 5 4 9 0 11-4-2-4-6 0-11z"/><path d="M175 32c4 5 4 9 0 11-4-2-4-6 0-11z"/><path d="M225 32c4 5 4 9 0 11-4-2-4-6 0-11z"/><path d="M271 38c4 5 4 9 0 11-4-2-4-6 0-11z"/></g><path d="M100 90h200" stroke="#56636c" stroke-width="4" stroke-linecap="round"/></svg>`
+};
+const IC={
+  read:'<svg viewBox="0 0 24 24"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>',
+  pray:'<svg viewBox="0 0 24 24"><path d="M12 3c1.5 2 2.5 3.2 2.5 4.8A2.5 2.5 0 0 1 12 10.3a2.5 2.5 0 0 1-2.5-2.5C9.5 6.2 10.5 5 12 3z"/><rect x="8" y="12" width="8" height="9" rx="1.5"/></svg>',
+  journal:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>'
+};
+const PNAME={read:'Reading',pray:'Prayer',journal:'Journal'};
+
+/* ---------- Today ---------- */
+const renderToday=()=>{
+  $('date').textContent=new Date().toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'});
+  const runs=$('runs');
+  runs.innerHTML=S.runs.length>1?S.runs.map(r=>`<button type="button" data-run="${esc(r.rid)}" aria-pressed="${r===run()}">${esc(P(r.pid)?P(r.pid).name:r.pid)}</button>`).join(''):'';
+  runs.hidden=S.runs.length<2;
+  const r=run();
+  if(!r||!P(r.pid)){renderStart();return}
+  const p=P(r.pid),f=F(r.pid),i=shownIdx(r);
+  if(i>=f.length){renderFinished(r);return}
+  const d=f[i],e=ent(r.pid,i)||{},on=onParts(),len=S.set.len;
+  const st=streakInfo();
+  $('hero').innerHTML=`<div class="eyebrow">${esc(p.name)} · Week ${d.wi+1}${d.week.t?' · '+esc(d.week.t):''}</div>
+    <h2>${esc(d.t)}</h2>
+    <div class="sub">Day ${d.di+1} of ${d.n} · ${doneCount(r.pid)} of ${f.length} done${st.cur?` · ${st.cur}-day streak`:''}</div>
+    <div class="steps">${on.map(k=>`<span class="step ${e[k]?'done':''}">${e[k]?IC.check:''}${PNAME[k]}</span>`).join('')||'<span class="step">Turn on a part in Settings</span>'}</div>
+    <p class="mission">To be changed by Christ, to love like Christ.</p>`;
+  let h='';
+  if(d.week.draft)h+=`<section class="band"><p class="note" style="margin:0"><span class="tag draft">Draft</span> This week is written ahead of the sermon and will be updated after Sunday.</p></section>`;
+  if(e.done&&!view){
+    const ni=nextIdx(r);
+    h+=`<section class="band"><div class="card complete"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 2 2.5 3.2 2.5 4.8A2.5 2.5 0 0 1 12 10.3a2.5 2.5 0 0 1-2.5-2.5C9.5 6.2 10.5 5 12 3z"/><rect x="8" y="12" width="8" height="9" rx="1.5"/></svg><h3>Today is done</h3><p class="note">Well done. Come back tomorrow for ${ni<f.length?'“'+esc(f[ni].t)+'”':'the last word'}.</p>${ni<f.length?`<div class="row" style="justify-content:center"><button type="button" class="ghost" data-open="${esc(r.pid)}:${ni}">Read ahead</button></div>`:''}</div></section>`;
+  }
+  if(view)h+=`<section class="band"><div class="row" style="margin:0"><button type="button" class="ghost" id="backToday">← Back to today</button></div></section>`;
+  // Reading
+  if(S.set.parts.read){
+    const paras=(d.r||[]);const show=len==='quick'?[]:paras;
+    h+=`<section class="band"><div class="card" id="c-read"><h3>${IC.read}Reading ${e.read?'<span class="tag ok">Done</span>':''}</h3>
+      <p class="ref">${esc(d.ref)}</p>
+      ${d.v?`<p class="verse">“${esc(d.v)}”</p><p class="ver">${esc(d.ver||'')}</p>`:''}
+      <div class="prose">${(len==='quick'&&paras.length?[paras[0]]:show).map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+      ${d.q&&len!=='quick'?`<div class="quote">“${esc(d.q.x)}”<span>${esc(d.q.by)}</span></div>`:''}
+      <div class="row"><a class="btn${len==='deep'?' go':''}" href="${bgLink(d.ref)}" target="_blank" rel="noopener">Read ${esc(d.ref)} (${esc(S.set.ver)})</a>
+      <button type="button" class="donebtn grow" data-mark="read" aria-pressed="${!!e.read}">${e.read?'Read ✓':'Mark as read'}</button></div></div></section>`;
+  }
+  // Prayer
+  if(S.set.parts.pray){
+    const pm=S.set.pm;const open=S.prayers.filter(x=>!x.ans);
+    h+=`<section class="band"><div class="card" id="c-pray"><h3>${IC.pray}Prayer ${e.pray?'<span class="tag ok">Done</span>':''}</h3>
+      ${pm!=='lectio'?`<p class="prayer">${esc(d.p)}</p>`:''}
+      ${pm!=='own'?`<div class="row"><a class="btn${pm==='lectio'?' go':''}" href="${LECTIO}" target="_blank" rel="noopener">Pray with Lectio 365</a><span class="note" style="margin:0">With the Grove and believers around the world</span></div>`:''}
+      ${open.length&&len!=='quick'?`<p class="note">Also pray for:</p><ul class="plist">${open.slice(0,6).map(x=>`<li><span>${esc(x.t)}</span></li>`).join('')}</ul>`:''}
+      <div class="row"><button type="button" class="donebtn grow" data-mark="pray" aria-pressed="${!!e.pray}">${e.pray?'Prayed ✓':'Mark as prayed'}</button></div></div></section>`;
+  }
+  // Journal
+  if(S.set.parts.journal){
+    const k=r.pid+':'+i;
+    h+=`<section class="band"><div class="card" id="c-journal"><h3>${IC.journal}Journal ${e.journal?'<span class="tag ok">Done</span>':''}</h3>
+      <label class="q" for="ja">${esc(d.j)}</label>
+      <textarea id="ja" data-k="${esc(k)}" data-f="ja" placeholder="Write as much or as little as you like. It stays on this phone.">${esc(e.ja||'')}</textarea>
+      ${d.j2&&len==='deep'?`<label class="q" for="ja2">${esc(d.j2)}</label><textarea id="ja2" data-k="${esc(k)}" data-f="ja2">${esc(e.ja2||'')}</textarea>`:''}
+      <div class="saved" id="jSaved"></div>
+      ${d.go?`<label class="further"><input type="checkbox" data-mark="go" ${e.go?'checked':''}><span><b>Take it further</b>${esc(d.go)}</span></label>`:''}
+      <div class="row"><button type="button" class="donebtn grow" data-mark="journal" aria-pressed="${!!e.journal}">${e.journal?'Journaled ✓':'Mark as journaled'}</button></div></div></section>`;
+  }
+  if(!on.length)h+=`<section class="band"><div class="card"><p class="empty">All three parts are turned off. Turn on Reading, Prayer or Journal in Settings.</p></div></section>`;
+  h+=partnerHTML();
+  $('todayBody').innerHTML=h;
+  $('todayBody').dataset.pid=r.pid;$('todayBody').dataset.idx=i;
+};
+const renderStart=()=>{
+  $('hero').innerHTML=`<div class="eyebrow">Welcome</div><h2>Start your daily time</h2><div class="sub">Reading, Prayer and Journal, each optional. Pick a program to begin.</div><p class="mission">To be changed by Christ, to love like Christ.</p>`;
+  $('todayBody').innerHTML=`<section class="band prog">${PROGS.map(progCard).join('')}</section>`+partnerHTML();
+};
+const renderFinished=r=>{
+  const p=P(r.pid);
+  $('hero').innerHTML=`<div class="eyebrow">${esc(p.name)}</div><h2>You finished it</h2><div class="sub">${F(r.pid).length} days. Make it more than a series you finished. Make it a life you live.</div>`;
+  $('todayBody').innerHTML=`<section class="band"><div class="card">
+    ${p.close?`<label class="q">${esc(p.close.j)}</label><p class="prayer">${esc(p.close.p)}</p>`:''}
+    <div class="row"><button type="button" class="go" data-end="${esc(r.rid)}">Close this program</button><button type="button" data-tabgo="programs">Choose another</button></div></div></section>`+partnerHTML();
+};
+
+/* ---------- partner cards ---------- */
+const partnerHTML=()=>{
+  if(!S.set.partners)return '';
+  let water='Track today’s water';
+  try{const c=JSON.parse(localStorage.getItem('ironcanteen')||'null');const d=c&&c.days&&c.days[todayK()];
+    if(d){const t=(d.entries||[]).reduce((a,x)=>a+(Number(x.oz)||0),0);water=`${Math.round(t)} of ${Math.round(Number(d.goal)||0)} oz today`}}catch(e){}
+  return `<section class="band"><div class="card">
+    <a class="partner" href="../Iron-canteen/" style="color:inherit;text-decoration:none"><span class="pi"><svg viewBox="0 0 24 24" stroke="#3ec3ef"><path d="M10 3h4v3M9 6h6"/><circle cx="12" cy="14" r="7"/></svg></span><div><b>Iron Canteen</b><small>${esc(water)}</small></div><span aria-hidden="true">›</span></a>
+  </div><div class="card">
+    <a class="partner" href="../arc-and-iron/" style="color:inherit;text-decoration:none"><span class="pi"><svg viewBox="0 0 24 24" stroke="#e0a84a"><circle cx="12" cy="15" r="6"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg></span><div><b>Arc &amp; Iron</b><small>Open today’s workout</small></div><span aria-hidden="true">›</span></a>
+  </div></section>`;
+};
+
+/* ---------- Programs ---------- */
+const progCard=p=>{
+  const r=S.runs.find(x=>x.pid===p.id),f=F(p.id),dc=doneCount(p.id),pct=f.length?Math.round(dc/f.length*100):0;
+  const ended=S.ended.find(x=>x.pid===p.id&&x.done);
+  return `<div class="card"><div class="art">${ART[p.art]||ART.candle}</div>
+    <h3>${esc(p.name)} ${r?'<span class="tag">Running</span>':ended?'<span class="tag ok">Completed</span>':''}</h3>
+    <p class="meta">${esc(p.when||'')} · ${p.weeks.length} weeks · ${f.length} days</p>
+    <p style="margin:0">${esc(p.desc)}</p>
+    ${r||dc?`<div class="bar"><i style="width:${pct}%"></i></div><p class="meta">${dc} of ${f.length} days done</p>`:''}
+    <div class="row">${r?`<button type="button" class="go" data-cont="${esc(r.rid)}">Continue</button>`:`<button type="button" class="go" data-start="${esc(p.id)}">${dc?'Run it again':'Start'}</button>`}</div>
+    <details class="wk"><summary>See all days</summary>
+      ${p.weeks.map((w,wi)=>`<details class="wk"><summary><span>Week ${wi+1} · ${esc(w.t)} ${w.draft?'<span class="tag draft">Draft</span>':''}</span><span class="meta" style="margin:0">${esc(w.ref||'')}</span></summary><ul class="dlist">${w.days.map((d,di)=>{const i=f.findIndex(x=>x.wi===wi&&x.di===di);const e=ent(p.id,i);return `<li><span class="chk ${e&&e.done?'on':''}"></span>${esc(d.t)}<button type="button" data-open="${esc(p.id)}:${i}">Open</button></li>`}).join('')}</ul></details>`).join('')}
+    </details>
+    ${r?`<div class="row"><button type="button" class="ghost" data-end="${esc(r.rid)}">End this program</button></div>`:''}
+  </div>`;
+};
+const renderPrograms=()=>{
+  const cur=PROGS.filter(p=>S.runs.some(r=>r.pid===p.id)),rest=PROGS.filter(p=>!S.runs.some(r=>r.pid===p.id));
+  $('progs').innerHTML=(cur.length?'<h2 style="margin:0">Running</h2>'+cur.map(progCard).join(''):'')+'<h2 style="margin:8px 0 0">All programs</h2>'+rest.map(progCard).join('')+
+    '<p class="note">Coming next: pathways built on the Grove’s core values and the Apostles’ Creed.</p>';
+};
+
+/* ---------- Journal ---------- */
+const renderJournal=()=>{
+  const open=S.prayers.filter(x=>!x.ans),ans=S.prayers.filter(x=>x.ans);
+  $('pList').innerHTML=open.length?open.map(x=>`<li><span>${esc(x.t)}</span><button type="button" data-pans="${esc(x.id)}">Answered</button><button type="button" class="ghost" data-pdel="${esc(x.id)}" aria-label="Remove">✕</button></li>`).join(''):'<li><span class="empty">Nothing on your list yet.</span></li>';
+  $('pAns').innerHTML=ans.map(x=>`<li class="ans"><span>${esc(x.t)}</span><small class="meta" style="margin:0">${new Date(x.ans).toLocaleDateString()}</small></li>`).join('');
+  $('pAnsN').textContent=ans.length;$('pAnsWrap').hidden=!ans.length;
+  const rows=Object.entries(S.ent).filter(([k,e])=>e&&(e.done||e.ja||e.ja2)).map(([k,e])=>{const [pid,i]=k.split(':');return{pid,i:Number(i),e,when:e.date||e.touched||''}}).filter(x=>P(x.pid)&&F(x.pid)[x.i]).sort((a,b)=>(b.when>a.when?1:b.when<a.when?-1:b.i-a.i));
+  $('jList').innerHTML=rows.length?rows.map(({pid,i,e,when})=>{const d=F(pid)[i];return `<li><div class="d">${when?fmtK(when):''} · ${esc(P(pid).name)}, week ${d.wi+1}</div><div class="t">${esc(d.t)} ${e.done?'<span class="tag ok">Done</span>':''}</div>${e.ja?`<p class="jq">${esc(d.j)}</p><p class="a">${esc(e.ja)}</p>`:''}${e.ja2?`<p class="jq">${esc(d.j2||'')}</p><p class="a">${esc(e.ja2)}</p>`:''}<div class="row" style="margin-top:6px"><button type="button" class="ghost" data-open="${esc(pid)}:${i}">Open</button></div></li>`}).join(''):'<li class="empty">Your finished days and journal answers will show here.</li>';
+};
+
+/* ---------- Awards ---------- */
+// Earned badges are kept forever; ids must never change.
+const ACH=[
+  {id:'first',n:'First Light',d:'Finish your first day',v:c=>c.days,need:1},
+  {id:'week',n:'Seven Days',d:'A 7-day streak',v:c=>c.best,need:7},
+  {id:'month',n:'Rooted',d:'A 30-day streak',v:c=>c.best,need:30},
+  {id:'d50',n:'Faithful',d:'50 days finished',v:c=>c.days,need:50},
+  {id:'d100',n:'Grove Tree',d:'100 days finished',v:c=>c.days,need:100},
+  {id:'j10',n:'Ink and Grace',d:'Write 10 journal answers',v:c=>c.ja,need:10},
+  {id:'go5',n:'Doer of the Word',d:'Take it further 5 times',v:c=>c.go,need:5},
+  {id:'pray1',n:'He Answers',d:'Mark a prayer answered',v:c=>c.ans,need:1},
+  {id:'series',n:'Series Lived',d:'Finish a whole program',v:c=>c.progs,need:1},
+  {id:'friend',n:'Friend of God',d:'Finish Your Friend, God',v:c=>c.yfg,need:1},
+  {id:'advent',n:'Light Has Come',d:'Finish Advent',v:c=>c.adv,need:1}
+];
+const achCtx=()=>{
+  const st=streakInfo(),es=Object.values(S.ent);
+  const fin=pid=>F(pid).length&&doneCount(pid)>=F(pid).length?1:0;
+  return{days:st.days,best:st.best,ja:es.filter(e=>e&&e.ja&&e.ja.trim()).length,go:es.filter(e=>e&&e.go).length,ans:S.prayers.filter(x=>x.ans).length,
+    progs:PROGS.filter(p=>fin(p.id)).length,yfg:fin('yfg'),adv:fin('advent26')};
+};
+const checkAch=()=>{const c=achCtx();let ch=false;ACH.forEach(a=>{if(!S.ach[a.id]&&a.v(c)>=a.need){S.ach[a.id]=Date.now();ch=true;if(!FIRST_RUN)toast('Award earned: '+a.n)}});if(ch)save()};
+const medal=a=>`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#1B2328"/><circle cx="32" cy="32" r="24" fill="none" stroke="#e0a84a" stroke-width="3"/><path d="M32 16c3 4 5 6.4 5 9.6A5 5 0 0 1 32 30.6a5 5 0 0 1-5-5c0-3.2 2-5.6 5-9.6z" fill="#e0a84a"/><rect x="25" y="34" width="14" height="14" rx="2" fill="#a9b6bf"/></svg>`;
+const renderAwards=()=>{
+  const st=streakInfo(),c=achCtx();
+  $('stats').innerHTML=`<div class="stat"><span class="num">${st.cur}</span><span>Day streak</span></div><div class="stat"><span class="num">${st.best}</span><span>Best streak</span></div><div class="stat"><span class="num">${st.days}</span><span>Days done</span></div>`;
+  $('badges').innerHTML=ACH.map(a=>{const got=S.ach[a.id],v=Math.min(a.v(c),a.need);return `<div class="badge ${got?'':'locked'}">${medal(a)}<b>${esc(a.n)}</b><p>${esc(a.d)}</p>${got?`<span class="when">${new Date(got).toLocaleDateString()}</span>`:a.need>1?`<div class="pbar"><i style="width:${v/a.need*100}%"></i></div><span class="pt">${v} of ${a.need}</span>`:''}</div>`}).join('');
+};
+
+/* ---------- Settings ---------- */
+const LEN_NOTE={quick:'Quick: the verse, a few lines, the prayer and one question.',std:'Standard: the full reflection, a sermon quote, your prayer list and one question.',deep:'Deep: everything in Standard, the whole passage, and a second journal question.'};
+const renderSet=()=>{
+  document.querySelectorAll('[data-part]').forEach(x=>x.checked=!!S.set.parts[x.dataset.part]);
+  document.querySelectorAll('#lenSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.len===S.set.len));
+  $('lenNote').textContent=LEN_NOTE[S.set.len]||'';
+  document.querySelectorAll('#praySeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===S.set.pm));
+  document.querySelectorAll('#themeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===S.set.theme));
+  $('verSel').value=S.set.ver;$('partners').checked=!!S.set.partners;
+};
+
+/* ---------- tabs ---------- */
+let tab='today';
+const showTab=t=>{tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='v-'+t);render();window.scrollTo(0,0)};
+const render=()=>{checkAch();applyTheme();
+  if(tab==='today')renderToday();else if(tab==='programs')renderPrograms();else if(tab==='journal')renderJournal();else if(tab==='awards')renderAwards();else renderSet()};
+
+/* ---------- toast ---------- */
+let tT;const toast=(msg)=>{$('toastT').textContent=msg;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),3200)};
+
+/* ---------- events ---------- */
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button,[data-mark]');if(!b)return;
+  const ds=b.dataset;
+  if(ds.tab){showTab(ds.tab);return}
+  if(ds.tabgo){showTab(ds.tabgo);return}
+  if(ds.mark&&b.tagName==='BUTTON'){const tb=$('todayBody');mark(tb.dataset.pid,Number(tb.dataset.idx),ds.mark);return}
+  if(ds.run){S.cur=ds.run;view=null;save();render();return}
+  if(ds.start){startProg(ds.start);return}
+  if(ds.cont){S.cur=ds.cont;view=null;save();showTab('today');return}
+  if(ds.end){if(b.dataset.sure){endRun(ds.end);view=null;render();toast('Program ended. Your journal and progress are kept.')}else{b.dataset.sure='1';b.textContent='Tap again to end';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='End this program'}},4000)}return}
+  if(ds.open){const [pid,i]=ds.open.split(':');if(!S.runs.some(r=>r.pid===pid)){const r={rid:uid(),pid,start:todayK()};S.runs.push(r)}S.cur=S.runs.find(r=>r.pid===pid).rid;view={pid,idx:Number(i)};save();showTab('today');return}
+  if(b.id==='backToday'){view=null;render();window.scrollTo(0,0);return}
+  if(b.id==='pAddBtn'){addPrayer();return}
+  if(ds.pans){const x=S.prayers.find(p=>p.id===ds.pans);if(x){x.ans=Date.now();save();render();toast('Praise God. Marked answered.')}return}
+  if(ds.pdel){S.prayers=S.prayers.filter(p=>p.id!==ds.pdel);save();render();return}
+  if(ds.len){S.set.len=ds.len;save();render();return}
+  if(ds.pm){S.set.pm=ds.pm;save();render();return}
+  if(ds.th){S.set.theme=ds.th;save();render();return}
+  if(b.id==='bkSave'){backup();return}
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.dataset.mark==='go'){const tb=$('todayBody');const e=entW(tb.dataset.pid,Number(tb.dataset.idx));if(t.checked)e.go=Date.now();else delete e.go;e.touched=todayK();save();checkAch();return}
+  if(t.dataset.part){S.set.parts[t.dataset.part]=t.checked;save();render();return}
+  if(t.id==='verSel'){S.set.ver=t.value;save();return}
+  if(t.id==='partners'){S.set.partners=t.checked;save();return}
+  if(t.id==='bkLoad'&&t.files[0]){restore(t.files[0]);t.value=''}
+});
+let jT;
+document.addEventListener('input',ev=>{
+  const t=ev.target;if(!t.dataset||!t.dataset.k)return;
+  const [pid,i]=t.dataset.k.split(':');const e=entW(pid,Number(i));e[t.dataset.f]=t.value.slice(0,20000);e.touched=todayK();
+  clearTimeout(jT);jT=setTimeout(()=>{save();const s=$('jSaved');if(s)s.textContent='Saved on this phone'},400);
+});
+$('pAdd').addEventListener('keydown',e=>{if(e.key==='Enter')addPrayer()});
+const addPrayer=()=>{const v=$('pAdd').value.trim();if(!v)return;S.prayers.unshift({id:uid(),t:v.slice(0,140),ts:Date.now()});$('pAdd').value='';save();render()};
+
+/* ---------- backup ---------- */
+const backup=()=>{
+  const blob=new Blob([JSON.stringify({app:'iron-soul',saved:new Date().toISOString(),data:S},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='iron-soul-backup-'+todayK()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+  $('bkMsg').textContent='Backup saved.';
+};
+// Restore merges: entries and prayers are added, nothing here is deleted.
+const merge=(d)=>{
+  if(!d||typeof d!=='object')throw new Error('bad');
+  Object.entries(d.ent||{}).forEach(([k,e])=>{if(!e||typeof e!=='object')return;const cur=S.ent[k]||{};const m=Object.assign({},e,cur);['ja','ja2'].forEach(f=>{if(e[f]&&cur[f]&&e[f]!==cur[f]&&!cur[f].includes(e[f]))m[f]=cur[f]+'\n\n'+e[f]});S.ent[k]=m});
+  (d.prayers||[]).forEach(p=>{if(p&&p.id&&!S.prayers.some(x=>x.id===p.id))S.prayers.push(p)});
+  (d.runs||[]).forEach(r=>{if(r&&r.pid&&!S.runs.some(x=>x.pid===r.pid)&&P(r.pid))S.runs.push(r)});
+  (d.ended||[]).forEach(r=>{if(r&&r.rid&&!S.ended.some(x=>x.rid===r.rid))S.ended.push(r)});
+  Object.entries(d.ach||{}).forEach(([k,v])=>{if(!S.ach[k])S.ach[k]=v});
+  if(!S.cur&&S.runs[0])S.cur=S.runs[0].rid;
+};
+const restore=f=>{const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);if(j.app!=='iron-soul')throw new Error('app');merge(j.data);norm();save();render();$('bkMsg').textContent='Backup restored and merged.'}catch(e){$('bkMsg').textContent='That file is not an Iron Soul backup.'}};rd.readAsText(f)};
+
+/* ---------- start ---------- */
+// Re-render when the date changes (app left open overnight, or reopened from the background).
+let lastDay=todayK();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&todayK()!==lastDay){lastDay=todayK();view=null;render()}});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.IronSoul={S:()=>S,render,mark,startProg,F,merge};
+render();
+}
+</script>
+</body>
+</html>
