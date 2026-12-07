@@ -13,7 +13,7 @@ GitHub Pages at https://eljorge788.github.io/iron-soul/
   A week with `draft:true` shows a Draft tag until the sermon is preached and the week is rewritten.
 - `sw.js`: service worker. Network-first for the page and `content/` (so new weeks reach phones on next open), cache-first
   for the rest. Bump `CACHE` when changing icons or the manifest.
-- `icons/badge.svg` is the master logo (candle over a steel cross); PNGs are rendered from it with resvg.
+- `icons/badge.svg` is the master logo (round badge: two forged nails bound in a stitched leather band, "IRON SOUL" / "READ · PRAY · JOURNAL"); PNGs are rendered from it with resvg.
 
 ## Data
 localStorage key `ironsoul`: `{v:1, set, runs:[{rid,pid,start}], cur, ended:[...], ent:{"pid:idx":{read,pray,journal,go,ja,ja2,date,done,touched}}, prayers:[{id,t,ts,ans}], ach}`.
