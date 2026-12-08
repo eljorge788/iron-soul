@@ -155,6 +155,7 @@ details.set[open]>summary::after{content:"–"}
 .tabs button[aria-selected=true]{color:var(--gold-ink);background:color-mix(in srgb,var(--gold) 14%,transparent)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%) translateY(200%);background:#1B2328;color:#fff;padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:15px;z-index:9;max-width:92vw;visibility:hidden}
 .toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+.psec>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 0 4px}.psec>summary::-webkit-details-marker{display:none}.psec>summary h2{margin:0;flex:1}.psec>summary .cnt{font-size:13px;opacity:.7}.psec>summary::after{content:'▾';font-size:18px;opacity:.7;transition:transform .2s}.psec:not([open])>summary::after{transform:rotate(-90deg)}.psec{border-bottom:1px solid rgba(127,140,150,.2)}.psec>.card,.psec>article{margin-top:12px}
 .wd button{min-width:0;padding:8px 4px;font-size:14px}
 footer{padding:22px max(5vw,16px) 30px;color:var(--mute);font-size:13px;max-width:720px;margin:0 auto}
 footer p{margin:6px 0}
@@ -514,11 +515,16 @@ const progCard=p=>{
   </div>`;
 };
 const SECS=[['series','Sermon series','Each series follows the Grove’s sermons, a week per sermon.'],['season','Seasons',''],['month','Monthly',''],['path','Pathways','Step-by-step foundations built on what the Grove believes and how we live it together. Start with the Basics.']];
+const isFin=p=>F(p.id).length&&doneCount(p.id)>=F(p.id).length;
+const foldSec=(key,title,note,ps)=>{if(!ps.length)return '';const fold=(S.set.fold||{})[key];
+  return `<details class="psec" data-fold="${key}" ${fold?'':'open'}><summary><h2>${title}</h2><span class="cnt">${ps.length}</span></summary>${note?`<p class="note" style="margin:0">${note}</p>`:''}${ps.map(progCard).join('')}</details>`};
 const renderPrograms=()=>{
-  const running=PROGS.filter(p=>S.runs.some(r=>r.pid===p.id));
-  let h=running.length?'<h2 style="margin:0">Running</h2>'+running.map(progCard).join(''):'';
-  SECS.forEach(([k,t,n])=>{const ps=PROGS.filter(p=>(p.kind||'series')===k&&!S.runs.some(r=>r.pid===p.id));if(ps.length)h+=`<h2 style="margin:12px 0 0">${t}</h2>${n?`<p class="note" style="margin:0">${n}</p>`:''}`+ps.map(progCard).join('')});
+  const isRun=p=>S.runs.some(r=>r.pid===p.id);
+  let h=foldSec('running','Current',0,PROGS.filter(isRun));
+  SECS.forEach(([k,t,n])=>{h+=foldSec(k,t,n,PROGS.filter(p=>(p.kind||'series')===k&&!isRun(p)&&!isFin(p)))});
+  h+=foldSec('done','Completed',0,PROGS.filter(p=>!isRun(p)&&isFin(p)));
   $('progs').innerHTML=h;
+  $('progs').querySelectorAll('details.psec').forEach(d=>d.addEventListener('toggle',()=>{S.set.fold=S.set.fold||{};if(d.open)delete S.set.fold[d.dataset.fold];else S.set.fold[d.dataset.fold]=1;save()}));
 };
 
 /* ---------- Journal ---------- */
