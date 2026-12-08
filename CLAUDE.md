@@ -11,6 +11,11 @@ GitHub Pages at https://eljorge788.github.io/iron-soul/
   Day: `t` title, `ref` passage, `v` verse text + `ver` its version (only text quoted from the guides or checked), `r` reflection
   paragraphs, `q` `{x, by}` sermon quote, `p` prayer, `j` journal question, `j2` deeper question (Deep length), `go` Take it further.
   A week with `draft:true` shows a Draft tag until the sermon is preached and the week is rewritten.
+- Kinds: `series` and `season` default to Mon–Fri, `month` (one 31-day week) and `path` default to every day. A program can set `days:[0-6]`.
+  Pathways (`content/pathways.js`, eight programs) use weeks as levels: `Basics` first; add a level by appending a week and
+  update `soon`. Badges for a level use `lvl(pid, weekIndex)`.
+- Scheduler: each run has `days` (0=Sun). Today shows a rest card on unscheduled days; a missed day only breaks the streak
+  if some running program was scheduled that day.
 - `sw.js`: service worker. Network-first for the page and `content/` (so new weeks reach phones on next open), cache-first
   for the rest. Bump `CACHE` when changing icons or the manifest.
 - `icons/badge.svg` is the master logo (round badge: two forged nails bound in a stitched leather band, "IRON SOUL" / "READ · PRAY · JOURNAL"); PNGs are rendered from it with resvg.
