@@ -38,6 +38,9 @@ sermon quote under each, closing prayer, Take it further. Warm, direct, honest a
 "To be changed by Christ, to love like Christ." Prayers follow the guides' closing pattern and end "In Jesus' name, amen."
 Quote Scripture briefly with its version label; whole passages open on Bible Gateway in the reader's chosen version.
 
+## Backups
+Backups (IronBackup, shared with the sister apps; keep the three copies the same): an inline `<script>` before the main one holds the module and its `IronBackup.init({...})` config. On the first open of each day, before the app runs, it copies the app's own localStorage keys into IndexedDB (`<app>-snapshots`, store `snaps`, keyed by day): the last 7 days, one per week for 5 more weeks, and always the largest copy, so a wipe can't push good copies out. Restoring a copy (two taps, Settings backup section `#ibPanel`) replaces the app's keys and reloads; the data it replaced is kept as `undo` ("Before your last restore"). Save backup hands the normal backup file (`bkData()`) to the share sheet (Save to Files → iCloud Drive), falling back to a download; meta in localStorage `ib-<app>` `{last, every (days, 0 = off, default 7), snooze}`. When `last` is older than `every` and there is data, `[data-ib-card]` shows a Time for a backup card. A web app can't write to iCloud on its own, so the off-phone copy always takes the user's tap. Restore from a backup file is unchanged (merges). The card sits above Today's body; `own` is the `ironsoul` key (not `ironsoul-today`).
+
 ## Working on it
 - Test before pushing: a jsdom smoke test (start a program, mark parts, write a journal answer, reload, check it survives, restore a backup).
 - Pushing to `main` publishes the site within a couple of minutes.
