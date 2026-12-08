@@ -129,6 +129,7 @@ details.wk>summary::-webkit-details-marker{display:none}
 .badge .when{font-size:12px;color:var(--gold-ink);font-weight:600}
 .badge.locked svg{filter:grayscale(1);opacity:.35}
 .badge.locked b{color:var(--mute)}
+.partner .pbar{height:6px;border-radius:9px;background:color-mix(in srgb,#3ec3ef 14%,var(--card));overflow:hidden}.partner .pbar i{display:block;height:100%;border-radius:9px}
 .badge .pbar{width:100%;height:6px;border-radius:9px;background:color-mix(in srgb,var(--gold) 14%,var(--card));overflow:hidden}
 .badge .pbar i{display:block;height:100%;background:var(--gold)}
 .badge .pt{font-size:12px;color:var(--mute)}
@@ -229,7 +230,7 @@ footer p{margin:6px 0}
     <select id="verSel" aria-label="Bible version"><option>ESV</option><option>NIV</option><option>NLT</option><option>CSB</option><option>NKJV</option><option>KJV</option><option>MSG</option></select>
   </div></details>
   <details class="set"><summary>Arc &amp; Iron and Iron Canteen</summary><div class="setb">
-    <label class="toggle"><span>Show partner cards on Today<small>Today's water and a link to your workout, under your daily time</small></span><input type="checkbox" id="partners"></label>
+    <label class="toggle"><span>Show partner cards on Today<small>Today's Arc &amp; Iron workout and Iron Canteen water, under your daily time. Works when the apps are used in the same browser.</small></span><input type="checkbox" id="partners"></label>
     <p class="note">Iron Soul reads Iron Canteen's progress when both are opened in the same browser. Apps added to an iPhone home screen keep separate storage, so there the cards show links only.</p>
   </div></details>
   <details class="set"><summary>Theme</summary><div class="setb">
@@ -407,6 +408,7 @@ const renderToday=()=>{
   const p=P(r.pid),f=F(r.pid),i=shownIdx(r);
   if(i>=f.length){renderFinished(r);return}
   const d=f[i],e=ent(r.pid,i)||{},on=onParts(),len=S.set.len;
+  if(i===nextIdx(r)||e.date===todayK())shareSoul(p,d,e);
   const st=streakInfo();
   $('hero').innerHTML=`<div class="eyebrow">${esc(p.name)} · ${weekLabel(p,d.wi,d.week)}</div>
     <h2>${esc(d.t)}</h2>
@@ -459,6 +461,7 @@ const renderToday=()=>{
 const touchedToday=r=>{const tk=todayK();return F(r.pid).some((_,i)=>{const e=ent(r.pid,i);return e&&(e.date===tk||e.touched===tk)})};
 const renderRest=r=>{
   const p=P(r.pid),f=F(r.pid),ni=nextIdx(r),st=streakInfo();
+  shareSoul(p,f[ni],null);
   $('hero').innerHTML=`<div class="eyebrow">${esc(p.name)} · ${esc(daysTxt(runDays(r)))}</div><h2>A day of rest</h2>
     <div class="sub">${doneCount(r.pid)} of ${f.length} done${st.cur?` · ${st.cur}-day streak (rest days don't break it)`:''}</div><p class="mission">Come to me, all who labor and are heavy laden, and I will give you rest. (Matthew 11:28, ESV)</p>`;
   $('todayBody').innerHTML=`<section class="band"><div class="card"><h3>${IC.pray}Not a scheduled day</h3>
@@ -478,15 +481,27 @@ const renderFinished=r=>{
 };
 
 /* ---------- partner cards ---------- */
+// Same origin (eljorge788.github.io): read the sister apps' saved data and share today's reading with them.
+// Only works in the same browser; iOS home-screen apps keep separate storage.
+const readLS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const shareSoul=(p,d,e)=>{try{localStorage.setItem('ironsoul-today',JSON.stringify({date:todayK(),t:d.t,ref:d.ref,v:d.v||'',ver:d.v?(d.ver||''):'',pname:p.name,done:!!(e&&e.done)}))}catch(x){}};
 const partnerHTML=()=>{
   if(!S.set.partners)return '';
-  let water='Track today’s water';
-  try{const c=JSON.parse(localStorage.getItem('ironcanteen')||'null');const d=c&&c.days&&c.days[todayK()];
-    if(d){const t=(d.entries||[]).reduce((a,x)=>a+(Number(x.oz)||0),0);water=`${Math.round(t)} of ${Math.round(Number(d.goal)||0)} oz today`}}catch(e){}
+  const tk=todayK();
+  let water='Track today’s water',pct=-1;
+  const c=readLS('ironcanteen'),wd=c&&c.days&&c.days[tk];
+  if(wd){const t=(wd.entries||[]).reduce((a,x)=>a+(Number(x.oz)||0),0),g=Number(wd.goal)||0;pct=g?Math.min(100,Math.round(t/g*100)):0;
+    water=`${Math.round(t)} of ${Math.round(g)} oz today${g&&t>=g?' · goal met':''}`}
+  let work='Open today’s workout',wdone=false;
+  const a=readLS('ironflow-today');
+  const logs=(readLS('ironflow-logs')||[]).filter(l=>l&&l.date===tk);
+  if(logs.length){wdone=true;work='✓ Logged: '+logs.map(l=>l.title||'Workout').join(', ')}
+  else if(a&&a.date===tk&&a.due&&a.due.length)work='Scheduled: '+a.due.map(u=>u.label).join(', ');
+  else if(a&&a.date===tk)work='Nothing scheduled today';
   return `<section class="band"><div class="card">
-    <a class="partner" href="../Iron-canteen/" style="color:inherit;text-decoration:none"><span class="pi"><svg viewBox="0 0 24 24" stroke="#3ec3ef"><path d="M10 3h4v3M9 6h6"/><circle cx="12" cy="14" r="7"/></svg></span><div><b>Iron Canteen</b><small>${esc(water)}</small></div><span aria-hidden="true">›</span></a>
+    <a class="partner" href="../arc-and-iron/" style="color:inherit;text-decoration:none"><span class="pi"><svg viewBox="0 0 24 24" stroke="#e0a84a"><circle cx="12" cy="15" r="6"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg></span><div><b>Arc &amp; Iron</b><small>${esc(work)}</small></div><span aria-hidden="true">${wdone?IC.check:'›'}</span></a>
   </div><div class="card">
-    <a class="partner" href="../arc-and-iron/" style="color:inherit;text-decoration:none"><span class="pi"><svg viewBox="0 0 24 24" stroke="#e0a84a"><circle cx="12" cy="15" r="6"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg></span><div><b>Arc &amp; Iron</b><small>Open today’s workout</small></div><span aria-hidden="true">›</span></a>
+    <a class="partner" href="../Iron-canteen/" style="color:inherit;text-decoration:none"><span class="pi"><svg viewBox="0 0 24 24" stroke="#3ec3ef"><path d="M10 3h4v3M9 6h6"/><circle cx="12" cy="14" r="7"/></svg></span><div style="flex:1"><b>Iron Canteen</b><small>${esc(water)}</small>${pct>=0?`<div class="pbar" style="margin-top:6px"><i style="width:${pct}%;background:#3ec3ef"></i></div>`:''}</div><span aria-hidden="true">›</span></a>
   </div></section>`;
 };
 

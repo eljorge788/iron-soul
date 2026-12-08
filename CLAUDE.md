@@ -28,7 +28,9 @@ localStorage key `ironsoul`: `{v:1, set, runs:[{rid,pid,start}], cur, ended:[...
   from `ent` dates; today unfinished doesn't break a streak.
 - Earned awards (`ACH`) are never taken away and ids never change.
 - Backup files use `app: "iron-soul"`; restore merges (journal text from both is kept) and never deletes.
-- Partner cards read `ironcanteen` from localStorage (same origin, eljorge788.github.io). iOS home-screen apps keep separate storage.
+- Partner cards (Settings, off by default) read `ironcanteen` (water vs goal), `ironflow-logs` (workouts logged today) and `ironflow-today`
+  (Arc & Iron's scheduled sessions, `{date,due:[{label,min}],done:[{title,min}]}`) from localStorage (same origin, eljorge788.github.io).
+  Iron Soul writes `ironsoul-today` `{date,t,ref,v,ver,pname,done}` for the sister apps' "Today's verse" card. iOS home-screen apps keep separate storage.
 
 ## Voice and content
 Content comes from the Grove's sermon series and Chris's discussion guides: overview, series arc, key verses, questions with a
