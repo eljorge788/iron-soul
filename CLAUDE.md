@@ -21,7 +21,7 @@ GitHub Pages at https://eljorge788.github.io/iron-soul/
 - `icons/badge.svg` is the master logo (round badge: two forged nails bound in a stitched leather band, "IRON SOUL" / "READ · PRAY · JOURNAL"); PNGs are rendered from it with resvg.
 
 ## Data
-localStorage key `ironsoul`: `{v:1, set, runs:[{rid,pid,start}], cur, ended:[...], ent:{"pid:idx":{read,pray,journal,go,ja,ja2,date,done,touched}}, prayers:[{id,t,ts,ans}], ach}`.
+localStorage key `ironsoul`: `{v:1, set, runs:[{rid,pid,start}], cur, ended:[...], ent:{"pid:idx":{read,pray,journal,go,ja,ja2,date,done,touched}}, prayers:[{id,t,ts,ans,note}], ach}`.
 - `idx` is a day's position in the flattened program, so **never reorder, insert into, or delete days of a published program**;
   only append weeks or reword in place. Never remove a program id.
 - A day is done when every part turned on in Settings has a timestamp; `date` is the day it was finished. Streaks are recounted

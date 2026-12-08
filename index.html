@@ -86,9 +86,10 @@ label.q{display:block;font-weight:600;margin:12px 0 6px;font-family:var(--serif)
 .complete svg{width:56px;height:56px}
 .complete h3{justify-content:center;font-size:24px;margin-top:6px}
 .plist{list-style:none;margin:8px 0 0;padding:0}
-.plist li{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.plist li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .plist li:last-child{border:0}
 .plist li span{flex:1}
+.pnote{flex-basis:100%;margin:0}.pnote summary{cursor:pointer;font-size:14px;color:var(--mute)}.pnote textarea{width:100%;margin-top:6px;box-sizing:border-box}
 .plist li.ans span{color:var(--mute);text-decoration:line-through}
 .plist button{min-height:36px;padding:4px 10px;font-size:14px}
 .prog{display:grid;gap:12px}
@@ -849,7 +850,7 @@ IronTour.init({app:'iron-soul',label:"Iron Soul",tabSel:"button[data-tab=\"%\"]"
    ironsoul = {v:1, set:{parts:{read,pray,journal}, len, pm, ver, partners, theme},
      runs:[{rid, pid, start, pos}], cur: rid, ended:[{rid, pid, start, end}],
      ent:{"pid:idx": {read, pray, journal, go (timestamps), ja, ja2 (journal text), date (YYYY-MM-DD the day was finished), done}},
-     prayers:[{id, t, ts, ans}], ach:{id: ts}}
+     prayers:[{id, t, ts, ans, note}], ach:{id: ts}}
    Keep these shapes backward compatible: never rename a key, never drop a program id or reorder a program's days. */
 const KEY='ironsoul';
 const DEF_SET={parts:{read:true,pray:true,journal:true},len:'std',pm:'both',ver:'ESV',partners:false,theme:'auto'};
@@ -1116,11 +1117,15 @@ const renderPrograms=()=>{
   $('progs').querySelectorAll('details.psec').forEach(d=>d.addEventListener('toggle',()=>{S.set.fold=S.set.fold||{};if(d.open)delete S.set.fold[d.dataset.fold];else S.set.fold[d.dataset.fold]=1;save()}));
 };
 
+let noteOpen=null,pnT; // prayer whose note opens on the next render (just marked answered)
 /* ---------- Journal ---------- */
 const renderJournal=()=>{
   const open=S.prayers.filter(x=>!x.ans),ans=S.prayers.filter(x=>x.ans);
-  $('pList').innerHTML=open.length?open.map(x=>`<li><span>${esc(x.t)}</span><button type="button" data-pans="${esc(x.id)}">Answered</button><button type="button" class="ghost" data-pdel="${esc(x.id)}" aria-label="Remove">✕</button></li>`).join(''):'<li><span class="empty">Nothing on your list yet.</span></li>';
-  $('pAns').innerHTML=ans.map(x=>`<li class="ans"><span>${esc(x.t)}</span><small class="meta" style="margin:0">${new Date(x.ans).toLocaleDateString()}</small></li>`).join('');
+  const noteHTML=x=>{const has=!!(x.note&&x.note.trim()),open=has||noteOpen===x.id;
+    return `<details class="pnote" ${open?'open':''}><summary>${has?'Note':'Add note'}</summary><textarea data-pnote="${esc(x.id)}" rows="3" maxlength="4000" placeholder="${x.ans?'How did God answer this prayer?':'What are you noticing as you pray? When God answers, write how here.'}">${esc(x.note||'')}</textarea></details>`};
+  $('pList').innerHTML=open.length?open.map(x=>`<li><span>${esc(x.t)}</span><button type="button" data-pans="${esc(x.id)}">Answered</button><button type="button" class="ghost" data-pdel="${esc(x.id)}" aria-label="Remove">✕</button>${noteHTML(x)}</li>`).join(''):'<li><span class="empty">Nothing on your list yet.</span></li>';
+  $('pAns').innerHTML=ans.map(x=>`<li class="ans"><span>${esc(x.t)}</span><small class="meta" style="margin:0">${new Date(x.ans).toLocaleDateString()}</small>${noteHTML(x)}</li>`).join('');
+  if(noteOpen){const w=$('pAnsWrap');const ta=document.querySelector(`[data-pnote="${CSS.escape(noteOpen)}"]`);if(ta&&w.contains(ta))w.open=true;noteOpen=null}
   $('pAnsN').textContent=ans.length;$('pAnsWrap').hidden=!ans.length;
   const rows=Object.entries(S.ent).filter(([k,e])=>e&&(e.done||e.ja||e.ja2)).map(([k,e])=>{const [pid,i]=k.split(':');return{pid,i:Number(i),e,when:e.date||e.touched||''}}).filter(x=>P(x.pid)&&F(x.pid)[x.i]).sort((a,b)=>(b.when>a.when?1:b.when<a.when?-1:b.i-a.i));
   $('jList').innerHTML=rows.length?rows.map(({pid,i,e,when})=>{const d=F(pid)[i];return `<li><div class="d">${when?fmtK(when):''} · ${esc(P(pid).name)}, ${P(pid).kind==='path'||P(pid).kind==='month'?esc(d.week.t):'week '+(d.wi+1)}</div><div class="t">${esc(d.t)} ${e.done?'<span class="tag ok">Done</span>':''}</div>${e.ja?`<p class="jq">${esc(d.j)}</p><p class="a">${esc(e.ja)}</p>`:''}${e.ja2?`<p class="jq">${esc(d.j2||'')}</p><p class="a">${esc(e.ja2)}</p>`:''}<div class="row" style="margin-top:6px"><button type="button" class="ghost" data-open="${esc(pid)}:${i}">Open</button></div></li>`}).join(''):'<li class="empty">Your finished days and journal answers will show here.</li>';
@@ -1209,7 +1214,7 @@ document.addEventListener('click',ev=>{
   if(ds.open){const [pid,i]=ds.open.split(':');if(!S.runs.some(r=>r.pid===pid)){const r={rid:uid(),pid,start:todayK(),days:defDays(P(pid))};S.runs.push(r)}S.cur=S.runs.find(r=>r.pid===pid).rid;view={pid,idx:Number(i)};manualRun=true;save();showTab('today');return}
   if(b.id==='backToday'){view=null;render();window.scrollTo(0,0);return}
   if(b.id==='pAddBtn'){addPrayer();return}
-  if(ds.pans){const x=S.prayers.find(p=>p.id===ds.pans);if(x){x.ans=Date.now();save();render();toast('Praise God. Marked answered.')}return}
+  if(ds.pans){const x=S.prayers.find(p=>p.id===ds.pans);if(x){x.ans=Date.now();noteOpen=x.id;save();render();toast('Praise God. Add a note on how he answered.')}return}
   if(ds.pdel){S.prayers=S.prayers.filter(p=>p.id!==ds.pdel);save();render();return}
   if(ds.len){S.set.len=ds.len;save();render();return}
   if(ds.pm){S.set.pm=ds.pm;save();render();return}
@@ -1225,7 +1230,9 @@ document.addEventListener('change',ev=>{
 });
 let jT;
 document.addEventListener('input',ev=>{
-  const t=ev.target;if(!t.dataset||!t.dataset.k)return;
+  const t=ev.target;
+  if(t.dataset&&t.dataset.pnote){const x=S.prayers.find(p=>p.id===t.dataset.pnote);if(x){x.note=t.value.slice(0,4000);clearTimeout(pnT);pnT=setTimeout(save,400)}return}
+  if(!t.dataset||!t.dataset.k)return;
   const [pid,i]=t.dataset.k.split(':');const e=entW(pid,Number(i));e[t.dataset.f]=t.value.slice(0,20000);e.touched=todayK();
   clearTimeout(jT);jT=setTimeout(()=>{save();const s=$('jSaved');if(s)s.textContent='Saved on this phone'},400);
 });
@@ -1240,7 +1247,8 @@ $('ibPanel').closest('details').addEventListener('toggle',e=>{if(e.target.open)I
 const merge=(d)=>{
   if(!d||typeof d!=='object')throw new Error('bad');
   Object.entries(d.ent||{}).forEach(([k,e])=>{if(!e||typeof e!=='object')return;const cur=S.ent[k]||{};const m=Object.assign({},e,cur);['ja','ja2'].forEach(f=>{if(e[f]&&cur[f]&&e[f]!==cur[f]&&!cur[f].includes(e[f]))m[f]=cur[f]+'\n\n'+e[f]});S.ent[k]=m});
-  (d.prayers||[]).forEach(p=>{if(p&&p.id&&!S.prayers.some(x=>x.id===p.id))S.prayers.push(p)});
+  (d.prayers||[]).forEach(p=>{if(!p||!p.id)return;const cur=S.prayers.find(x=>x.id===p.id);if(!cur){S.prayers.push(p);return}
+    if(p.ans&&!cur.ans)cur.ans=p.ans;if(p.note&&p.note!==cur.note&&!(cur.note||'').includes(p.note))cur.note=cur.note?cur.note+'\n\n'+p.note:p.note});
   (d.runs||[]).forEach(r=>{if(r&&r.pid&&!S.runs.some(x=>x.pid===r.pid)&&P(r.pid))S.runs.push(r)});
   (d.ended||[]).forEach(r=>{if(r&&r.rid&&!S.ended.some(x=>x.rid===r.rid))S.ended.push(r)});
   Object.entries(d.ach||{}).forEach(([k,v])=>{if(!S.ach[k])S.ach[k]=v});
