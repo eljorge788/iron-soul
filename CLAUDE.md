@@ -11,7 +11,10 @@ GitHub Pages at https://eljorge788.github.io/iron-soul/
   Day: `t` title, `ref` passage, `v` verse text + `ver` its version (only text quoted from the guides or checked), `r` reflection
   paragraphs, `q` `{x, by}` sermon quote, `p` prayer, `j` journal question, `j2` deeper question (Deep length), `go` Take it further.
   A week with `draft:true` shows a Draft tag until the sermon is preached and the week is rewritten.
-- Kinds: `series` and `season` default to Mon–Fri, `month` (one 31-day week) and `path` default to every day. A program can set `days:[0-6]`.
+- Every week is 7 days (Dec 15 2026; Chris's call): series and season weeks run days 1-5 from the sermon guide, day 6 one more passage on the theme,
+  day 7 "Rest and remember" (looks back over the week). New sermon weeks are written as 7 days. All kinds default to every day; a program can set `days:[0-6]`.
+- Changing the length of a published week shifts day positions: add a `RESHAPE` entry in index.html (`[flag, pid, old week lengths, new]`),
+  which moves saved `ent` keys once (flags in `S.mig`, also applied to restored backups) and marks added days behind the person's progress `skip:1`.
   Pathways (`content/pathways.js`, eight programs) use weeks as levels: `Basics` first; add a level by appending a week and
   update `soon`. Badges for a level use `lvl(pid, weekIndex)`.
 - Scheduler: each run has `days` (0=Sun). Today shows a rest card on unscheduled days; a missed day only breaks the streak

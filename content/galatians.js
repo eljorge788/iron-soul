@@ -35,7 +35,18 @@
             'Test every teaching by the message of Jesus and his cross, and let your life be the proof.'],
         p: 'Father, we thank you that the gospel is not complicated. It is Christ, and Christ alone. Let me live close enough to people that they see something real on the inside. In Jesus’ name, amen.',
         j: 'Who in your life might be watching your story?',
-        go: 'Live close to someone this week: share a meal or a real conversation, so they see who you actually are, not just your words about Christ.' }
+        go: 'Live close to someone this week: share a meal or a real conversation, so they see who you actually are, not just your words about Christ.' },
+      { t: 'Received, not invented', ref: 'Galatians 1:11-12',
+        r: ['Paul insists the message he preached wasn’t something he made up or picked up from a committee. It came to him by revelation from Jesus Christ himself.',
+            'That’s freeing. The gospel isn’t a human idea we get to tweak until it suits us. We don’t have to improve it. We only have to receive it and pass it on unchanged.'],
+        p: 'Jesus, thank you that the good news came from you and not from us. Keep me from editing it to make it easier to hear or easier to live. Let me receive it whole. In Jesus’ name, amen.',
+        j: 'Where are you tempted to edit the gospel to make it easier to hear, or easier to live?' },
+      { t: 'Rest and remember', ref: 'Galatians 1',
+        r: ['This week Paul got straight to the point: there is no other gospel. No cream and sugar stirred in, no chasing approval, and a life changed from the inside out until people praised God for it.',
+            'Today, rest. Read Galatians 1 slowly, start to finish, and let it be simple again: Christ, and Christ alone.'],
+        p: 'Father, thank you that the gospel is not complicated. It is Christ, and Christ alone. Quiet my heart today, and let me rest in what Jesus has already done. In Jesus’ name, amen.',
+        j: 'Which word from this week has stayed with you, and why?',
+        j2: 'Who did you live close to this week? What do you hope they saw?' }
     ]},
     { t: 'Christ Lives in Me', ref: 'Galatians 2', by: 'Grove teaching team', days: [
       { t: 'One message, one church', ref: 'Galatians 2:1-10', v: 'Their only suggestion was that we keep on helping the poor, which I have always been eager to do.', ver: 'NLT',
@@ -65,7 +76,18 @@
         p: 'Lord, I surrender everything today: the weight, the burdens, the idols that hinder me. I trust you with them. In Christ’s name, amen.',
         j: 'What still needs to die in you, and what does resurrection look like in your daily life?',
         j2: 'Where are you most tempted to put image, approval, or comfort over Christ’s ways?',
-        go: 'Memorize Galatians 2:20 this week and pray it each morning.' }
+        go: 'Memorize Galatians 2:20 this week and pray it each morning.' },
+      { t: 'Dead to the old scoreboard', ref: 'Galatians 2:17-19',
+        r: ['Paul says that through the law he “died” to the law, so that he might live for God. The old scoreboard, where we tally rights and wrongs to prove we belong, doesn’t get the last word anymore.',
+            'That isn’t permission to stop caring about sin. It’s a new reason to live: not to earn a place, but because Christ has already given us one.'],
+        p: 'Lord, I confess I still keep score on myself, and sometimes on others. Let that old scoreboard die with Christ, and teach me to live for you because I’m loved, not to be loved. In Jesus’ name, amen.',
+        j: 'What scoreboard do you still keep on yourself?' },
+      { t: 'Rest and remember', ref: 'Galatians 2',
+        r: ['One message for one church. Peter’s flip-flop at Antioch. People watching how we live. The simple reminder that Jesus loves you. And Paul’s great line: I have been crucified with Christ, and Christ lives in me.',
+            'Today, rest in that line. You don’t have to hold your life together on your own. Christ lives in you.'],
+        p: 'Jesus, you loved me and gave yourself for me. Thank you that the life I now live, I live by faith in you. Let me rest in that today. In Jesus’ name, amen.',
+        j: 'Say Galatians 2:20 from memory if you can. Which part of it is hardest to believe about yourself?',
+        j2: 'Where did you feel social pressure pulling you away from grace this week?' }
     ]},
     { t: 'New Clothes', ref: 'Galatians 3', by: 'Grove teaching team', days: [
       { t: 'By believing what you heard', ref: 'Galatians 3:1-5', r: ['Paul asks a pointed question: did you receive the Spirit by keeping the law, or by believing what you heard? His answer is unmistakable.'],
@@ -91,7 +113,18 @@
         q: { x: 'There’s so much inheritance available to us, and we’re not embracing it.', by: 'Sunday message' },
         p: 'Father, forgive us for the walls we’ve rebuilt that you already tore down. Renew the joy of my salvation this week. In Christ’s name, amen.',
         j: 'Where do you see dividing walls being rebuilt in the church, your community, or your own heart?',
-        go: 'Reach out this week to a believer who is different from you, and get to know their story.' }
+        go: 'Reach out this week to a believer who is different from you, and get to know their story.' },
+      { t: 'He took the curse', ref: 'Galatians 3:10-14',
+        r: ['Paul says the law, used as a ladder to God, ends in a curse, because no one keeps all of it. Then Christ rescued us by becoming a curse for us when he hung on the cross.',
+            'What we could never climb, he came down to carry. The blessing promised to Abraham comes to us through Jesus, and with it, the Spirit.'],
+        p: 'Jesus, you carried what I never could. Thank you for taking the curse so I could receive the blessing. Help me stop climbing and start trusting. In Jesus’ name, amen.',
+        j: 'What would change if you truly believed Jesus carried the weight you’ve been trying to carry?' },
+      { t: 'Rest and remember', ref: 'Galatians 3',
+        r: ['Believing what you heard. Abraham’s faith on the backside of the desert. The law as a guardian, not the destination. Putting on Christ like a jacket you never want to take off. All one, all heirs.',
+            'Today, rest. Read Galatians 3:26-29 and remember who you are: a child of God, clothed in Christ, an heir of the promise.'],
+        p: 'Father, thank you that I belong to you through faith in Christ Jesus. I don’t have to earn the inheritance. Help me live like an heir, and rest like one. In Jesus’ name, amen.',
+        j: 'Which picture from this week fits where you are right now: the desert, the guardian, or the new clothes?',
+        j2: 'Did you reach out to a believer who is different from you? What did you learn from their story?' }
     ]},
     { t: 'Abba, Father', ref: 'Galatians 4', by: 'Pastor John', days: [
       { t: 'Adopted', ref: 'Galatians 4:1-5', v: 'When the right time came, God sent his Son… to buy freedom for us who were slaves to the law, so that he could adopt us as his very own children.', ver: 'NLT',
@@ -117,7 +150,19 @@
         r: ['We can run to God boldly, not just in our best moments but especially when the need is self-inflicted.'],
         p: 'Abba, Father, silence the voices of condemnation and shame. You ran to my rescue before I could even ask. In Jesus’ name, amen.',
         j: 'Is there somewhere you’ve been hiding from God instead of running to him?',
-        go: 'Start each prayer this week with “Abba, Father,” and notice how it changes the way you pray.' }
+        go: 'Start each prayer this week with “Abba, Father,” and notice how it changes the way you pray.' },
+      { t: 'Until Christ is formed in you', ref: 'Galatians 4:12-20',
+        r: ['Paul sets the argument down and speaks like a parent. He says he feels like a mother in labor again, until Christ is fully formed in them. This isn’t scolding. It’s love that won’t let go.',
+            'God is patient with what he’s forming in us. The work of making you look like Jesus is his, and he doesn’t quit halfway.'],
+        p: 'Father, thank you for the patient work you’re doing in me. Form Christ in me, even where it feels slow. And thank you for the people who have refused to give up on me. In Jesus’ name, amen.',
+        j: 'Where do you see Christ being formed in you, even slowly?',
+        j2: 'Who has loved you like Paul loved the Galatians, refusing to give up on you?' },
+      { t: 'Rest and remember', ref: 'Galatians 4',
+        r: ['Adopted. The Abba cry. Servant or child. Why go back. Come boldly. This week was about who you are to God: not a hired hand, but a son or daughter and an heir.',
+            'A servant works to keep their place. A child rests because their place is secure. Today, rest like a child of the house.'],
+        p: 'Abba, Father, thank you that I don’t have to perform to stay in your family. Let me rest today as your child, secure in your love. In Jesus’ name, amen.',
+        j: 'What would it look like to rest today as a child of God instead of a servant earning a place?',
+        j2: 'How did starting your prayers with “Abba, Father” change the way you prayed this week?' }
     ]},
     { t: 'Stay Free', ref: 'Galatians 5', by: 'Pastor Andrew', days: [
       { t: 'Stay free', ref: 'Galatians 5:1', v: 'Christ has set us free. Now make sure that you stay free, and don’t get tied up again in slavery to the law.', ver: 'NLT',
@@ -142,7 +187,18 @@
         r: ['The fruit of the Spirit isn’t a checklist to perform. It’s the natural overflow of a life that has learned to stop, listen, and trust Christ’s ways over our own.'],
         p: 'Lord Jesus, let the fruit of your Spirit pour out of me, the overflow of a life surrendered to you. In your name, amen.',
         j: 'Which fruit feels most alive in you right now? Which feels most out of reach?',
-        go: 'Pick one moment each day this week (a meeting, a commute, dinner) and stop to pray before it starts.' }
+        go: 'Pick one moment each day this week (a meeting, a commute, dinner) and stop to pray before it starts.' },
+      { t: 'Faith working through love', ref: 'Galatians 5:5-6',
+        r: ['Paul says that in Christ, what matters isn’t whether you’ve kept the religious markers. What matters is faith expressing itself in love.',
+            'Faith isn’t a private opinion about God. It shows up. It has hands. Real trust in Jesus always finds its way out into love for the people around us.'],
+        p: 'Lord, let my faith have hands. Turn my trust in you into love for the people in front of me today. In Jesus’ name, amen.',
+        j: 'Where is your faith showing up as love right now, and where is it staying private?' },
+      { t: 'Rest and remember', ref: 'Galatians 5',
+        r: ['Stay free. A little yeast. Free to love. Stop, don’t yield. The fruit of the Spirit. Freedom in Christ is real, and it is for love.',
+            'Fruit doesn’t grow by straining. It grows by staying connected and giving it time. Today, stop. Not a yield, a full stop. Rest, and let the Spirit do what only he can.'],
+        p: 'Holy Spirit, I stop today. Not to slow down and roll through, but to rest in you. Grow your fruit in me while I’m still. In Jesus’ name, amen.',
+        j: 'Which stop sign did the Spirit hold up for you this week? Did you stop?',
+        j2: 'What did you notice when you paused to pray before ordinary moments?' }
     ]},
     { t: 'What We Sow', ref: 'Galatians 6', by: 'Grove teaching team', days: [
       { t: 'Restore gently', ref: 'Galatians 6:1', v: 'If another believer is overcome by some sin, you who are godly should gently and humbly help that person back onto the right path.', ver: 'NLT',
@@ -169,7 +225,19 @@
         p: 'Father, I don’t want to look right. I want to be made new. In Jesus’ name, amen.',
         j: 'How does the desire for people’s approval still show up in your spiritual life?',
         j2: 'The egg, the flip-flop, the new clothes, the Abba cry, the yield sign, the seed: where have you been most challenged or changed?',
-        go: 'Restore, carry, sow, endure: pick one and do it for someone this week.' }
+        go: 'Restore, carry, sow, endure: pick one and do it for someone this week.' },
+      { t: 'Carry your own load', ref: 'Galatians 6:3-5',
+        r: ['Right after telling us to carry one another’s burdens, Paul says each of us should carry our own load. It sounds like a contradiction. It isn’t.',
+            'Some weights are too heavy for one person, and we share them. Others are ours to own: our choices, our responsibilities, our part. Grace doesn’t make us passive. It makes us honest about what’s ours.'],
+        p: 'Lord, give me the humility to ask for help with what’s too heavy, and the courage to own what’s mine. In Jesus’ name, amen.',
+        j: 'What is yours to carry right now that you’ve been hoping someone else would pick up?',
+        j2: 'What burden are you carrying alone that you should let someone help with?' },
+      { t: 'Rest and remember', ref: 'Galatians 6',
+        r: ['Restore gently. Carry one another. Sow to the Spirit. Don’t grow weary. Made new. Six chapters took us from a different gospel to a harvest of good.',
+            'Transformation begins on the inside and works its way out. Rest today in the grace that started it, and read Galatians 6:14-18 as Paul’s last word to you.'],
+        p: 'Father, thank you for six weeks in your word. Thank you that what counts is a new creation, and that you are making me new. Keep the work going on the inside, and let it show on the outside. In Jesus’ name, amen.',
+        j: 'Looking back over Galatians, how has Christ been changing you from the inside out?',
+        j2: 'Which did you choose this week: restore, carry, sow, or endure? How did it go?' }
     ]}
   ],
   close: {

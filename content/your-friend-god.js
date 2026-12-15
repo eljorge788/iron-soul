@@ -35,7 +35,18 @@
             'Think of someone you’ve been waiting on to reach out. Today, be the one who goes first.'],
         p: 'God, you loved me first. Make me someone who goes first: the first call, the first apology, the first invitation. In Jesus’ name, amen.',
         j: 'Who have you been waiting on to make the first move?',
-        go: 'Reach out first today: a text, a call, or an invitation to someone you’ve been waiting on.' }
+        go: 'Reach out first today: a text, a call, or an invitation to someone you’ve been waiting on.' },
+      { t: 'The shepherd goes looking', ref: 'Luke 15:1-7',
+        r: ['Jesus told of a shepherd who leaves the ninety-nine to find one lost sheep, then carries it home on his shoulders, rejoicing. The sheep didn’t find its way back. The shepherd went looking.',
+            'That’s the friend who pursues. He isn’t waiting for you to get it together and come home. He comes after you, and he’s glad when he finds you.'],
+        p: 'Jesus, thank you for coming after me. When I wander, find me again, and carry me home. In Jesus’ name, amen.',
+        j: 'When have you felt God come looking for you?' },
+      { t: 'Rest and remember', ref: 'James 2:23',
+        r: ['Called a friend. He went first. You didn’t choose me. Returning to belief. A friend who goes first.',
+            'Rest today in a friendship you didn’t start and can’t wear out.'],
+        p: 'Father, you chose me and called me your friend. Let me rest today in a friendship I didn’t earn and can’t lose. In Jesus’ name, amen.',
+        j: 'Which part of Abraham’s story feels most like your own?',
+        j2: 'Who did you reach out to first this week? How did it go?' }
     ]},
     { t: 'The Friend Who Meets Us Face to Face', ref: 'Exodus 33:11', by: 'Pastor Andrew', days: [
       { t: 'Face to face', ref: 'Exodus 33:7-11', v: 'Inside the Tent of Meeting, the LORD would speak to Moses face to face, as one speaks to a friend.', ver: 'NLT',
@@ -57,7 +68,18 @@
       { t: 'Live it: build your tent', ref: 'Matthew 6:6', r: ['Jesus told us to go into our room, shut the door, and pray to the Father who sees in secret. A tent of meeting doesn’t need canvas. It needs a place and a habit.'],
         p: 'Father, help me make room to meet with you, a real place and a real time, and keep showing up. In Jesus’ name, amen.',
         j: 'What time and place will you set aside to meet with God this week?',
-        go: 'Pick a place and a time for your “tent of meeting” and use it three times this week.' }
+        go: 'Pick a place and a time for your “tent of meeting” and use it three times this week.' },
+      { t: 'Show me your glory', ref: 'Exodus 33:18-23',
+        r: ['Moses asked for more: “Show me your glory.” God hid him in the cleft of a rock, covered him with his hand, and let his goodness pass by. Friendship with God makes us want more of him, not less.',
+            'God gave Moses as much as he could bear. He still delights to answer people who ask to know him.'],
+        p: 'Lord, show me more of who you are. Let your goodness pass by me today, and make me hungry to know you more. In Jesus’ name, amen.',
+        j: 'What would you ask God to show you of himself?' },
+      { t: 'Rest and remember', ref: 'Exodus 33:7-11',
+        r: ['Face to face. From fear to friendship. Honest about the hard stuff. A radiant face. Build your tent.',
+            'Friends don’t only talk when there’s business to do. Today, spend some unhurried time with God, with nothing to fix and nowhere to be.'],
+        p: 'Lord, I just want to be with you today. No agenda. Thank you that you speak with me as a friend. In Jesus’ name, amen.',
+        j: 'How did your time in your “tent of meeting” go this week?',
+        j2: 'What did you tell God plainly that you hadn’t before?' }
     ]},
     { t: 'Walk This Way', ref: 'Genesis 5:24', by: 'Pastor Andrew', days: [
       { t: 'Enoch walked with God', ref: 'Genesis 5:21-24', r: ['Almost nothing is said about Enoch, except this: he walked with God. No great battle, no famous speech. Just a long walk, day after day.',
@@ -79,7 +101,18 @@
       { t: 'Live it: take a walk', ref: 'Psalm 23:1-4', r: ['Take this one literally. Go for a walk with no headphones and talk with God along the way, about whatever comes up.'],
         p: 'Shepherd, lead me today. I want to walk with you, not just talk about you. In Jesus’ name, amen.',
         j: 'After your walk: what came up as you talked with God?',
-        go: 'Take a 15-minute prayer walk today, no headphones.' }
+        go: 'Take a 15-minute prayer walk today, no headphones.' },
+      { t: 'The road to Emmaus', ref: 'Luke 24:13-35',
+        r: ['Two discouraged disciples walked home to Emmaus, and Jesus joined them on the road. They didn’t recognize him at first. Later they said their hearts burned within them as he talked with them on the way.',
+            'Jesus still walks with us on the ordinary road, often before we realize it’s him.'],
+        p: 'Jesus, walk with me today on the ordinary road. Open my eyes to see that it’s you. In Jesus’ name, amen.',
+        j: 'Looking back, where was Jesus walking with you before you recognized him?' },
+      { t: 'Rest and remember', ref: 'Genesis 5:21-24',
+        r: ['Enoch walked with God. Noah built before it rained. Keep in step. Small faithful steps. Take a walk.',
+            'Friendship with God isn’t only for big moments. Rest today, and let your walk with him be slow.'],
+        p: 'Lord, thank you for walking with me through ordinary days. Keep me in step with you, not rushing ahead and not dragging behind. In Jesus’ name, amen.',
+        j: 'What did you notice about God on your ordinary days this week?',
+        j2: 'Where could a walk with God become a regular part of your week?' }
     ]},
     { t: 'The Friend Who Suffers With Us', ref: 'Job 29:4', by: 'Pastor John', days: [
       { t: 'When God’s friendship was felt', ref: 'Job 29:1-5', r: ['Job remembers the days “when God’s intimate friendship blessed my house.” He says it in the middle of losing everything.',
@@ -101,7 +134,18 @@
       { t: 'Live it: sit with someone', ref: 'Romans 12:15', r: ['Job’s friends did best when they simply sat with him and said nothing. Being present is often the most loving thing we can do.'],
         p: 'Lord, show me who is hurting around me, and help me show up without needing to fix it. In Jesus’ name, amen.',
         j: 'Who do you know who is in a hard season right now?',
-        go: 'Spend time with someone who is hurting. Listen more than you talk.' }
+        go: 'Spend time with someone who is hurting. Listen more than you talk.' },
+      { t: 'Jesus wept', ref: 'John 11:32-36',
+        r: ['Jesus knew he was about to raise Lazarus. He wept anyway. He didn’t rush Mary and Martha past their grief. He stood in it with them.',
+            'The friend who suffers with us doesn’t hurry us to the happy ending. He weeps with us first.'],
+        p: 'Jesus, thank you that you weep with me. Here is the grief I’m carrying: (name it). Stay with me in it. In Jesus’ name, amen.',
+        j: 'Where do you need to know that Jesus weeps with you?' },
+      { t: 'Rest and remember', ref: 'Job 29:1-5',
+        r: ['When God’s friendship was felt. Complaints to God, not about him. He knows our weakness. No “why,” still God. Sit with someone.',
+            'If this week stirred up pain, rest today. You don’t have to resolve it. Bring it to the friend who stays.'],
+        p: 'God, I trust you, though I can’t always see. Thank you for staying with me in the hard seasons. Let me rest in you today. In Jesus’ name, amen.',
+        j: 'What did you learn about God’s friendship from Job this week?',
+        j2: 'Who did you sit with this week? What did you notice when you listened more than you talked?' }
     ]},
     { t: 'Friend of Sinners', ref: 'Luke 7:34', by: 'Pastor John', days: [
       { t: 'The insult that became good news', ref: 'Luke 7:31-35', r: ['People called Jesus “a friend of tax collectors and sinners” as an insult. It turned out to be some of the best news in the Bible.',
@@ -120,7 +164,18 @@
       { t: 'Live it: an invitation', ref: 'Luke 14:12-14', r: ['Jesus said to invite the people who can’t pay you back. Friendship with the friend of sinners makes us people with open tables.'],
         p: 'Lord, show me who to invite to my table this week. In Jesus’ name, amen.',
         j: 'Who have you written off that you could invite to your table?',
-        go: 'Invite someone you’ve written off to a meal or coffee.' }
+        go: 'Invite someone you’ve written off to a meal or coffee.' },
+      { t: 'She loved much', ref: 'Luke 7:36-50',
+        r: ['Right after Jesus is called a friend of sinners, a woman with a reputation walks into a dinner party and washes his feet with her tears. The host is scandalized. Jesus says her many sins are forgiven, and that’s why she loves so much.',
+            'The more we know how much we’ve been forgiven, the more freely we love.'],
+        p: 'Jesus, I’ve been forgiven much. Let me never forget it, and let it make me love much. In Jesus’ name, amen.',
+        j: 'How has knowing you’re forgiven changed the way you love?' },
+      { t: 'Rest and remember', ref: 'Luke 7:31-35',
+        r: ['The insult that became good news. Zacchaeus, come down. Matthew’s party. Not ranking sins. An invitation.',
+            'Today, rest in this: when you fail, Jesus doesn’t move away from you. He moves closer.'],
+        p: 'Friend of sinners, thank you for sitting at my table. Let me rest in your grace today, and make my table as open as yours. In Jesus’ name, amen.',
+        j: 'When you failed this week, did you run toward Jesus or away from him?',
+        j2: 'Who did you invite to your table? If you haven’t yet, what’s holding you back?' }
     ]},
     { t: 'The Friend Who Restores', ref: 'John 21:17', by: 'Pastor Andrew', days: [
       { t: 'Breakfast by the fire', ref: 'John 21:1-14', r: ['After Peter denied Jesus three times by a charcoal fire, Jesus met him by another charcoal fire, and made him breakfast.',
@@ -140,7 +195,18 @@
       { t: 'Live it: a meal of grace', ref: 'Colossians 3:12-14', r: ['Think of someone who let you down. Restoration might start with something as simple as a meal.'],
         p: 'Lord, give me the courage to move toward someone who hurt me, with grace. In Jesus’ name, amen.',
         j: 'Is there a relationship you could begin to restore this week?',
-        go: 'Share a meal or a coffee with someone you’ve drifted from.' }
+        go: 'Share a meal or a coffee with someone you’ve drifted from.' },
+      { t: 'And Peter', ref: 'Mark 16:1-7',
+        r: ['On Easter morning the angel told the women to go tell his disciples, and Peter, that Jesus was going ahead of them. Peter, who had denied him three times, was named on purpose.',
+            'Before Peter had a chance to apologize, Jesus made sure he knew he was still wanted. Restoration starts with God calling your name.'],
+        p: 'Jesus, thank you for calling my name after my failures. Thank you that I’m still wanted. In Jesus’ name, amen.',
+        j: 'How would it feel to hear Jesus say “and you” after your failure?' },
+      { t: 'Rest and remember', ref: 'John 21:15-17',
+        r: ['Breakfast by the fire. Three questions. And a job. Restore gently. A meal of grace.',
+            'Peter’s greatest change came from being loved, not from being taught. Rest today and let yourself be loved.'],
+        p: 'Jesus, you met Peter by the fire and made him breakfast. Meet me today, and restore what I’ve broken. In Jesus’ name, amen.',
+        j: 'Where did Jesus meet you this week after a failure?',
+        j2: 'Did you share a meal with someone you’ve drifted from? What’s the next step?' }
     ]},
     { t: 'The Disciple Whom Jesus Loved', ref: 'John 15:9', by: 'Pastor John', days: [
       { t: 'Loved first', ref: 'John 15:9-11', v: 'As the Father has loved me, so have I loved you. Abide in my love.', ver: 'ESV',
@@ -161,7 +227,18 @@
       { t: 'Live it: say it out loud', ref: '1 John 3:1', r: ['See what kind of love the Father has given us, that we should be called children of God. Say it until you believe it.'],
         p: 'Father, thank you that I am your child, loved and known. In Jesus’ name, amen.',
         j: 'How did it feel to say it out loud?',
-        go: 'Say “I’m the disciple whom Jesus loves” out loud each morning this week.' }
+        go: 'Say “I’m the disciple whom Jesus loves” out loud each morning this week.' },
+      { t: 'Nothing can separate', ref: 'Romans 8:35-39',
+        r: ['Paul lists everything that might come between us and God’s love: trouble, hardship, danger, death, life, the present, the future. Then he says none of it can separate us from the love of God in Christ Jesus.',
+            'John could lean on Jesus at supper and stand at the cross because he knew he was loved. That love isn’t fragile. It holds.'],
+        p: 'Father, thank you that nothing can separate me from your love in Christ. When I’m afraid it could, remind me that it holds. In Jesus’ name, amen.',
+        j: 'What are you afraid could separate you from God’s love?' },
+      { t: 'Rest and remember', ref: 'John 15:9-11',
+        r: ['Loved first. No other name. At the cross. Abide. Say it out loud.',
+            'Today, rest in the name John gave himself. You are the disciple whom Jesus loves.'],
+        p: 'Jesus, I’m the disciple you love. Let me rest in that today, and let it be the first thing I say about myself. In Jesus’ name, amen.',
+        j: 'Has saying “I’m the disciple whom Jesus loves” gotten easier to believe this week?',
+        j2: 'What helped you abide in him on a normal day this week?' }
     ]},
     { t: 'A Friend Like Barnabas', ref: 'John 13:35', by: 'Pastor Andrew', days: [
       { t: 'What kind of friend?', ref: 'John 13:34-35', v: 'Your love for one another will prove to the world that you are my disciples.', ver: 'NLT',
@@ -181,7 +258,18 @@
       { t: 'Live it: be someone’s Barnabas', ref: 'Hebrews 10:24-25', r: ['Let us consider how to stir up one another to love and good works. Assume the ball is in your court. Be the one who pursues.'],
         p: 'Father, show me who needs a Barnabas this week, and send me. In Jesus’ name, amen.',
         j: 'Who needs you to be their Barnabas?',
-        go: 'Make the first call: encourage someone by name this week.' }
+        go: 'Make the first call: encourage someone by name this week.' },
+      { t: 'A second chance for Mark', ref: 'Acts 15:36-41',
+        r: ['Barnabas wanted to give John Mark a second chance after he had left them partway through a journey. Paul disagreed so sharply they split up. Barnabas took Mark anyway. Years later Paul asked for Mark by name, because he had become so helpful (2 Timothy 4:11).',
+            'Barnabas saw something in Mark others had given up on. A good friend believes in people before they’ve proven it.'],
+        p: 'Lord, thank you for the second chances you’ve given me. Show me who needs one from me, and make me a Barnabas to them. In Jesus’ name, amen.',
+        j: 'Who needs a second chance from you?' },
+      { t: 'Rest and remember', ref: 'Acts 4:36-37',
+        r: ['What kind of friend? Generous. Believing. Pointing to Christ. Be someone’s Barnabas.',
+            'Before we can encourage anyone, we need encouragement ourselves. Rest today and let God encourage you.'],
+        p: 'Father, you are the God of all encouragement. Fill me up today so I have something to give. In Jesus’ name, amen.',
+        j: 'Who did you encourage by name this week? How did they respond?',
+        j2: 'What kind of friend do you want to be a year from now?' }
     ]},
     { t: 'A Friend to Outsiders', ref: 'John 4:13-14', by: 'Pastor John', days: [
       { t: 'Tired at a well', ref: 'John 4:1-9', r: ['Jesus sat down tired at a well and asked a Samaritan woman for a drink. She was an outsider to the Jews and isolated even in her own village.',
@@ -202,7 +290,18 @@
       { t: 'Live it: safe dwelling', ref: 'Psalm 68:5-6', r: ['God sets the lonely in families. We get to be part of how he does it.'],
         p: 'God, make me a safe place for people who feel like outsiders. In Jesus’ name, amen.',
         j: 'Who around you feels like an outsider?',
-        go: 'Return to the well when loneliness shows up, and reach out to someone who seems alone.' }
+        go: 'Return to the well when loneliness shows up, and reach out to someone who seems alone.' },
+      { t: 'A chariot on a desert road', ref: 'Acts 8:26-39',
+        r: ['God sent Philip to a desert road to meet one man, an outsider by nation and by his place in the religious world. Philip ran to catch up with his chariot, listened to his question, and told him about Jesus. The man went on his way rejoicing.',
+            'God’s friendship keeps reaching past the edges. He sends us to the people who feel furthest from belonging.'],
+        p: 'Lord, send me to someone on a desert road. Help me listen to their questions and point them to Jesus. In Jesus’ name, amen.',
+        j: 'Who in your life is on a “desert road,” far from belonging?' },
+      { t: 'Rest and remember', ref: 'John 4:13-14',
+        r: ['Nine weeks from Abraham to the well in Samaria. God starts the friendship. God sustains it. God sends us out to offer it to others.',
+            'Today, rest in it. You are a friend of God, and he isn’t going anywhere.'],
+        p: 'Father, thank you for being my friend. Thank you for going first, staying close, suffering with me, restoring me, and sending me out. Let me rest in your friendship today, and offer it to someone else tomorrow. In Jesus’ name, amen.',
+        j: 'Over these nine weeks, how has your friendship with God changed?',
+        j2: 'Who did you reach out to who seems alone? How will you keep showing up for them?' }
     ]}
   ],
   close: {
