@@ -30,7 +30,18 @@
       { t: 'Live it: pause on purpose', ref: 'Psalm 46:10', r: ['Be still and know. Wonder needs room. Practice it on purpose this week.'],
         p: 'Lord, meet me in the pause. In Jesus’ name, amen.',
         j: 'What would it look like to pause on one ordinary moment each day this week?',
-        go: 'Pause on one ordinary moment today (a meal, a sunset, a face) and thank God for it out loud.' }
+        go: 'Pause on one ordinary moment today (a meal, a sunset, a face) and thank God for it out loud.' },
+      { t: 'Consider the lilies', ref: 'Matthew 6:25-30',
+        r: ['Jesus told anxious people to look at the birds and consider the lilies. He didn’t give them a strategy. He gave them something to look at.',
+            'Wonder and worry can’t hold the same gaze for long. When we look closely at how God cares for the smallest things, our fears start to shrink back to their real size.'],
+        p: 'Father, you clothe the lilies and feed the birds. Turn my eyes from my worries to your care, and let wonder do its quiet work in me. In Jesus’ name, amen.',
+        j: 'What worry could you set down today by looking closely at something God made?' },
+      { t: 'Rest and remember', ref: 'Romans 1:20',
+        r: ['A posture, not a mood. A spider’s web. Wonder leads to worship. Humble dependence. Pause on purpose.',
+            'Rest is wonder with the calendar cleared. Today, take a slow walk outside, look up, and let creation preach.'],
+        p: 'Creator God, the heavens declare your glory, and so do the small things at my feet. Slow me down today so I can see them and worship you. In Jesus’ name, amen.',
+        j: 'What ordinary moment did you pause on this week? What did you notice about God in it?',
+        j2: 'How did it feel to thank God out loud?' }
     ]},
     { t: 'Childlike Wonder', ref: 'Jeremiah 17:5-6', by: 'Pastor John', days: [
       { t: 'Stress steals wonder', ref: 'Jeremiah 17:5-8', r: ['John admitted that stress steals his wonder before he even notices it’s gone.',
@@ -53,7 +64,18 @@
       { t: 'Live it: the tree by the water', ref: 'Psalm 1:1-3', r: ['Roots grow slowly and quietly. Choose one daily habit that sends yours toward the water.'],
         p: 'Lord, make me like a tree planted by water, green even in a dry season. In Jesus’ name, amen.',
         j: 'What daily habit would help you stay rooted when stress hits?',
-        go: 'Find your ten minutes: set aside ten quiet minutes a day this week to sit with God before the day gets loud.' }
+        go: 'Find your ten minutes: set aside ten quiet minutes a day this week to sit with God before the day gets loud.' },
+      { t: 'Let the children come', ref: 'Mark 10:13-16',
+        r: ['The disciples tried to keep the children away. Jesus was indignant: let them come. Then he took them in his arms and blessed them.',
+            'Children come to Jesus without a résumé. They don’t wait until they’ve figured him out. The kingdom belongs to people who receive it like that, with open hands.'],
+        p: 'Jesus, I come to you today without having it all figured out. Take me in your arms and bless me, like you blessed the children. In Jesus’ name, amen.',
+        j: 'What would it look like to come to Jesus today without having it all figured out?' },
+      { t: 'Rest and remember', ref: 'Jeremiah 17:5-8',
+        r: ['Stress steals wonder. Become like little children. A rainbow he almost missed. Trust without every answer. The tree by the water.',
+            'Today, play a little. Do something just for the joy of it, and thank God for it the way a child would.'],
+        p: 'Father, I’m your child. Let me rest today like one: secure, unhurried, and delighted in you. In Jesus’ name, amen.',
+        j: 'Where did you see your roots reaching toward the water this week?',
+        j2: 'How did your ten quiet minutes go? What will help you keep them?' }
     ]},
     { t: 'Five Ways Wonder Finds Us', ref: 'Exodus 3:1-4', by: 'Pastor Andrew', days: [
       { t: 'Presence: the burning bush', ref: 'Exodus 3:1-4', v: 'Moses stared in amazement. Though the bush was engulfed in flames, it didn’t burn up.', ver: 'NLT',
@@ -75,7 +97,18 @@
         r: ['The fifth place is pause. God is living among us. We just have to stop long enough to notice.'],
         p: 'Lord, you are with me right now. Let me rest here a moment. In Jesus’ name, amen.',
         j: 'Of presence, people, process, possibility, and pause, which one has felt most true for you?',
-        go: 'Start a wall of encouragement: write down one place you noticed God each day and keep it where you’ll see it.' }
+        go: 'Start a wall of encouragement: write down one place you noticed God each day and keep it where you’ll see it.' },
+      { t: 'A gentle whisper', ref: '1 Kings 19:9-13',
+        r: ['Elijah was worn out and afraid. He expected God in the wind, the earthquake, and the fire. God came in a gentle whisper.',
+            'Some wonder is loud. Most of it is quiet, and we only catch it when we stop. Presence, people, process, possibility, pause: God is in all of them, often speaking softly.'],
+        p: 'Lord, I’ve been listening for a shout. Quiet me enough to hear your whisper today. In Jesus’ name, amen.',
+        j: 'Where might God be whispering to you while you’ve been listening for a shout?' },
+      { t: 'Rest and remember', ref: 'Exodus 3:1-4',
+        r: ['Presence, people, process, possibility, and pause: five ways wonder finds us.',
+            'Today, look back over your wall of encouragement. Count the places you noticed God this week, and thank him for each one.'],
+        p: 'Father, you were there all week, often before I noticed. Thank you for every burning bush I turned aside to see, and for the ones I missed. Open my eyes again next week. In Jesus’ name, amen.',
+        j: 'Looking at what you wrote down this week, where did you notice God most?',
+        j2: 'Which of the five do you want to watch for next week?' }
     ]},
     { t: 'The Wonder of His Love', ref: 'John 3:16', by: 'Pastor Andrew', days: [
       { t: 'For God so loved', ref: 'John 3:16', v: 'For God so loved the world that he gave his one and only Son.', ver: 'NIV',
@@ -97,7 +130,18 @@
       { t: 'Live it: bring your dearth', ref: 'Romans 5:8', r: ['Christ died for us while we were still sinners. We don’t bring God our performance. We bring our need.'],
         p: 'Lord, here is what I lack. Fill it with your love. In Jesus’ name, amen.',
         j: 'What would it look like to bring God your need instead of your performance?',
-        go: 'Bring God your dearth: tell him plainly what you lack today, and thank him for loving you in it.' }
+        go: 'Bring God your dearth: tell him plainly what you lack today, and thank him for loving you in it.' },
+      { t: 'How wide and long', ref: 'Ephesians 3:14-19',
+        r: ['Paul prays that we would grasp how wide, how long, how high, and how deep the love of Christ is, and then says it is too great to fully understand. We’re asked to know something too big to know.',
+            'That’s the wonder of it. You will never reach the end of his love, so you will never run out of reasons to be amazed.'],
+        p: 'Jesus, root me deep in your love. Give me a glimpse of how wide and long and high and deep it is, and let it amaze me again today. In Jesus’ name, amen.',
+        j: 'Which do you most need to grasp right now: how wide, how long, how high, or how deep his love is?' },
+      { t: 'Rest and remember', ref: 'John 3:16',
+        r: ['For God so loved. Then the quiet killers of wonder: familiarity and hurry, pride and control, disappointment and cynicism. And the way back: bring God your dearth.',
+            'Martha was busy serving. Mary sat at his feet. Today, sit. No performance, no list. Just be loved.'],
+        p: 'Lord, I bring you my need instead of my performance. Thank you that you loved me while I was still a sinner. Let me sit with you today and be amazed. In Jesus’ name, amen.',
+        j: 'What dulled your wonder this week, and what woke it back up?',
+        j2: 'What did you tell God you lack? How did he meet you in it?' }
     ]},
     { t: 'The Wonder of God’s Mystery', ref: 'John 16:33', by: 'Pastor John', days: [
       { t: 'Take heart', ref: 'John 16:33', v: 'In this world you will have trouble. But take heart! I have overcome the world.', ver: 'NIV',
@@ -118,7 +162,18 @@
       { t: 'Live it: your own Wonder Bread', ref: 'Psalm 77:11-14', r: ['Andrew opened the series with “Wonder Bread”: something ordinary tied to a memory. Remember what God has done, and carry it forward.'],
         p: 'Lord, make this more than something I finished. Make it a life full of wonder. In Jesus’ name, amen.',
         j: 'What’s one concrete, ordinary practice you want to carry with you from this series?',
-        go: 'Join a serve day or other chance to notice God together with your church this month.' }
+        go: 'Join a serve day or other chance to notice God together with your church this month.' },
+      { t: 'The secret things', ref: 'Deuteronomy 29:29',
+        r: ['Moses told Israel that the secret things belong to the Lord, but what he has revealed belongs to us and our children, so we can live it out.',
+            'We don’t have to solve every mystery to obey what’s clear. That’s a relief. Trust him with what he hasn’t said, and live what he has.'],
+        p: 'Father, I give you the questions I can’t answer. Help me trust you with them, and live faithfully in what you’ve made clear. In Jesus’ name, amen.',
+        j: 'What has God made clear that you can act on today, even while other questions stay open?' },
+      { t: 'Rest and remember', ref: 'John 16:33',
+        r: ['Restoring wonder. Childlike wonder. Five ways wonder finds us. The wonder of his love. The wonder of his mystery.',
+            'What if the wonder you’re looking for is already here? Rest today, and look around.'],
+        p: 'God of wonder, thank you for meeting me in this series. Keep my eyes open and my heart soft. Let wonder be a posture I practice, not a mood I wait for. In Jesus’ name, amen.',
+        j: 'How has your sense of wonder changed over these five weeks?',
+        j2: 'Where will you notice God together with your church this month?' }
     ]}
   ],
   close: {

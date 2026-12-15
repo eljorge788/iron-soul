@@ -518,6 +518,7 @@ const IronNews=(()=>{
 // What's new: add an entry at the top whenever a change users will notice ships (plain words, one line per change)
 IronNews.init({app:'iron-soul',label:'Iron Soul',mount:'newsPanel',used:()=>localStorage.getItem('ironsoul')!==null,
  list:[
+ {"id":"2026-12-15c","items":["Every sermon series now runs seven-day weeks: each week has a new sixth day on one more passage and a seventh day to rest and look back (Programs, See all days).","Series now come up every day. If you were doing a series on weekdays only, it’s now set to every day; tap Change days on its card in Programs to set it back.","If you’re partway through a series, your progress stays put and Today carries on where you were. The new days in earlier weeks are waiting under See all days."]},
  {"id":"2026-12-15b","items":["Advent week 3, Joy in the Waiting, is written from Sunday’s sermon and now runs a full seven days (Programs, Advent)."]},
  {"id":"2026-12-15","items":["Today now shows the week and which day of it you’re on (like Week 3 · “Joy” · Day 2 of 7), with a dot for each day and the finished ones filled in, in place of the date."]},
  {"id":"2026-12-08b","items":["A quick guided tour, plus How it works in Settings: every feature explained, with Show me buttons."]},
@@ -856,7 +857,8 @@ IronTour.init({app:'iron-soul',label:"Iron Soul",tabSel:"button[data-tab=\"%\"]"
 /* ---------- storage ----------
    ironsoul = {v:1, set:{parts:{read,pray,journal}, len, pm, ver, partners, theme},
      runs:[{rid, pid, start, pos}], cur: rid, ended:[{rid, pid, start, end}],
-     ent:{"pid:idx": {read, pray, journal, go (timestamps), ja, ja2 (journal text), date (YYYY-MM-DD the day was finished), done}},
+     ent:{"pid:idx": {read, pray, journal, go (timestamps), ja, ja2 (journal text), date (YYYY-MM-DD the day was finished), done, skip}},
+     mig:{flag:1} one-time migrations already applied (see RESHAPE),
      prayers:[{id, t, ts, ans, note}], ach:{id: ts}}
    Keep these shapes backward compatible: never rename a key, never drop a program id or reorder a program's days. */
 const KEY='ironsoul';
@@ -875,13 +877,33 @@ const norm=()=>{
   S.prayers=Array.isArray(S.prayers)?S.prayers:[];
   S.ach=S.ach&&typeof S.ach==='object'?S.ach:{};
 };
-// One-time moves of saved day positions when a draft week changes length (mig flags in the data, so backups migrate too).
-// Advent 2026 week 3 grew from 5 to 7 days: saved week 4 days move from 15-19 to 17-21.
-const migrate=d=>{d.mig=d.mig&&typeof d.mig==='object'?d.mig:{};if(d.mig.adv26w3)return d;const e=d.ent&&typeof d.ent==='object'?d.ent:{};
-  for(let i=19;i>=15;i--){const k='advent26:'+i;if(e[k]){e['advent26:'+(i+2)]=e[k];delete e[k]}}d.mig.adv26w3=1;return d};
+// One-time moves of saved day positions when weeks change length (mig flags in the data, so backups migrate too).
+// [flag, pid, old week lengths, new week lengths]: a day keeps its place in its week; added days go at the end of the week.
+// Added days that come before the furthest day already finished get skip:1, so Today carries on where the person was.
+const RESHAPE=[
+  ['adv26w3','advent26',[5,5,5,5],[5,5,7,5]],   // Advent week 3 grew to 7 days
+  ['w7:advent26','advent26',[5,5,7,5],[7,7,7,7]], // Dec 15 2026: every series week is 7 days
+  ['w7:galatians','galatians',[5,5,5,5,5,5],[7,7,7,7,7,7]],
+  ['w7:justice','justice',[5,5,5,5,5,5],[7,7,7,7,7,7]],
+  ['w7:wonder','wonder',[5,5,5,5,5],[7,7,7,7,7]],
+  ['w7:yfg','yfg',[5,5,5,5,5,5,5,5,5],[7,7,7,7,7,7,7,7,7]]];
+const W7=['advent26','galatians','justice','wonder','yfg'];
+const reshape=(e,pid,from,to)=>{const st=a=>a.map((_,i)=>a.slice(0,i).reduce((x,y)=>x+y,0)),fs=st(from),ts=st(to),oldN=from.reduce((x,y)=>x+y,0),grow=to.reduce((x,y)=>x+y,0)-oldN;
+  const map=i=>{if(i>=oldN)return i+grow;let w=0;while(w+1<from.length&&fs[w+1]<=i)w++;return ts[w]+(i-fs[w])};
+  const moved={},hit=new Set();let far=-1;
+  for(let i=0;i<oldN;i++)hit.add(map(i));
+  Object.keys(e).forEach(k=>{const m=k.match(/^(.+):(\d+)$/);if(!m||m[1]!==pid)return;const ni=map(+m[2]);moved[pid+':'+ni]=e[k];if(e[k]&&e[k].done)far=Math.max(far,ni);delete e[k]});
+  Object.assign(e,moved);
+  for(let i=0;i<far;i++)if(!hit.has(i)&&!e[pid+':'+i])e[pid+':'+i]={skip:1}};
+const migrate=d=>{d.mig=d.mig&&typeof d.mig==='object'?d.mig:{};d.ent=d.ent&&typeof d.ent==='object'?d.ent:{};
+  RESHAPE.forEach(([f,pid,from,to])=>{if(!d.mig[f]){reshape(d.ent,pid,from,to);d.mig[f]=1}});
+  // series used to default to weekdays; with 7-day weeks a weekday-only run moves to every day (Change days can set it back)
+  if(!d.mig.d7){(Array.isArray(d.runs)?d.runs:[]).forEach(r=>{if(r&&W7.includes(r.pid)&&Array.isArray(r.days)&&r.days.slice().sort().join()==='1,2,3,4,5')r.days=[0,1,2,3,4,5,6]});d.mig.d7=1}
+  return d};
+const needMig=d=>!d.mig||RESHAPE.some(x=>!d.mig[x[0]])||!d.mig.d7;
 norm();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this phone. Storage may be full.')}};
-if(!(S.mig&&S.mig.adv26w3)){migrate(S);if(!FIRST_RUN)save()}
+if(needMig(S)){migrate(S);if(!FIRST_RUN)save()}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 
 /* ---------- helpers ---------- */
@@ -908,11 +930,12 @@ const applyTheme=()=>{const t=S.set.theme;if(t==='light'||t==='dark')document.do
 
 /* ---------- runs ---------- */
 const run=()=>S.runs.find(r=>r.rid===S.cur)||S.runs[0];
-const nextIdx=r=>{const f=F(r.pid);for(let i=0;i<f.length;i++){const e=ent(r.pid,i);if(!e||!e.done)return i}return f.length};
+// skip:1 marks a day added to a week the person had already moved past; Today doesn't send them back to it
+const nextIdx=r=>{const f=F(r.pid);for(let i=0;i<f.length;i++){const e=ent(r.pid,i);if(!e||(!e.done&&!e.skip))return i}return f.length};
 const doneCount=pid=>F(pid).filter((_,i)=>{const e=ent(pid,i);return e&&e.done}).length;
 // Scheduling: run.days = weekdays (0=Sun) the program's sessions fall on; missing = every day.
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-const defDays=p=>p&&Array.isArray(p.days)?p.days.slice():p&&(p.kind==='series'||p.kind==='season')?[1,2,3,4,5]:[0,1,2,3,4,5,6];
+const defDays=p=>p&&Array.isArray(p.days)?p.days.slice():[0,1,2,3,4,5,6]; // every kind runs 7-day weeks
 const runDays=r=>Array.isArray(r.days)&&r.days.length?r.days:[0,1,2,3,4,5,6];
 const daysTxt=ds=>{const d=[...ds].sort();if(d.length===7)return 'Every day';if(d.join()==='1,2,3,4,5')return 'Weekdays';if(d.join()==='0,6')return 'Weekends';return d.map(x=>WD[x]).join(', ')};
 const schedToday=r=>runDays(r).includes(new Date().getDay());

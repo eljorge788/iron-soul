@@ -26,7 +26,19 @@
       { t: 'Live it: your Kingdom business', ref: 'Proverbs 3:27', r: ['The series asked what your “Kingdom business” is: the specific good God has put within your reach.'],
         p: 'Father, show me my Kingdom business this week, and help me follow through. In Jesus’ name, amen.',
         j: 'What is one specific act of justice within your reach right now?',
-        go: 'Do one thing this week for someone who can’t speak for themselves: speak up, write, call, or give.' }
+        go: 'Do one thing this week for someone who can’t speak for themselves: speak up, write, call, or give.' },
+      { t: 'A God who hears', ref: 'Exodus 3:7-10',
+        r: ['Before God sent Moses to Pharaoh, he said he had seen the misery of his people, heard their cries, and knew their suffering. Speaking up for others starts with a God who already hears them.',
+            'When we speak for someone who can’t, we aren’t inventing a cause. We’re joining one God already cares about. And he sends ordinary, reluctant people like Moses to do it.'],
+        p: 'Lord, you hear every cry, even the ones no one else hears. Open my ears to the people you care about, and send me, even when I feel unready. In Jesus’ name, amen.',
+        j: 'Whose cry might God be asking you to hear this week?',
+        j2: 'Like Moses, what excuses do you reach for when God sends you?' },
+      { t: 'Rest and remember', ref: 'Proverbs 31:8-9',
+        r: ['A debt, not a donation. The voices missing from the room. What’s on your plate. Justice and mercy together. Your Kingdom business.',
+            'Rest today, and remember that justice starts with God, not with your effort. Read Proverbs 31:8-9 once more and ask him to put one name on your heart.'],
+        p: 'Father, thank you that you care for the poor and the voiceless more than I ever could. Let me rest in your heart today, and show me the one person you’re asking me to speak up for. In Jesus’ name, amen.',
+        j: 'Which idea from this week challenged you most?',
+        j2: 'Did you speak up, write, call, or give for someone this week? What happened in you as you did?' }
     ]},
     { t: 'Salt, Light & the Public Square', ref: 'Proverbs 11:10-11', by: 'Pastor Andrew', days: [
       { t: 'When the righteous do well', ref: 'Proverbs 11:10-11', r: ['When God’s people live well, the whole city benefits. Faithful presence isn’t just for church. It’s for the everyday square.'],
@@ -47,7 +59,18 @@
       { t: 'Live it: faithful presence', ref: '1 Peter 2:11-12', r: ['Live such good lives among your neighbors that they see your good deeds and glorify God.'],
         p: 'Father, help me be faithfully present this week where I already am. In Jesus’ name, amen.',
         j: 'Who in your everyday square could use some help or encouragement?',
-        go: 'Do one practical good in your everyday square this week, with no expectation of return.' }
+        go: 'Do one practical good in your everyday square this week, with no expectation of return.' },
+      { t: 'Daniel in Babylon', ref: 'Daniel 1:8-20',
+        r: ['Daniel served in the palace of the empire that had carried his people away. He learned their language and did his work with excellence, and he still drew a clear line where faithfulness required it.',
+            'Faithful presence isn’t hiding from the culture or blending into it. It’s showing up fully, with conviction and kindness, and letting God do the rest.'],
+        p: 'Lord, help me show up fully where you’ve placed me: faithful, excellent, kind, and clear about who I belong to. In Jesus’ name, amen.',
+        j: 'Where are you tempted to either hide from the people around you or blend in with them?' },
+      { t: 'Rest and remember', ref: 'Proverbs 11:10-11',
+        r: ['When the righteous do well. Salt and light. Four hard balances: truth without cruelty, conviction without contempt, grace without compromise, help without return. Seek the peace of the city. Faithful presence.',
+            'Today, rest from striving, and pray for your town by name: its leaders, its schools, its neighbors.'],
+        p: 'Father, bless the town where you’ve placed me. Give its leaders wisdom, its families peace, and its neighbors a reason to see your goodness in your people. In Jesus’ name, amen.',
+        j: 'What did you notice about your “public square” this week that you hadn’t seen before?',
+        j2: 'What practical good did you do this week with no expectation of return? How was it received?' }
     ]},
     { t: 'The Cost of Doing Biblical Justice', ref: 'Proverbs 24:11-12', by: 'Pastor John', days: [
       { t: 'Rescue those being led away', ref: 'Proverbs 24:11-12', v: 'Rescue those being led away to death; hold back those staggering toward slaughter.', ver: 'NIV',
@@ -68,7 +91,19 @@
       { t: 'Live it: affect, not fix', ref: 'Galatians 6:9-10', r: ['Let us not grow weary of doing good. As we have opportunity, let us do good to everyone.'],
         p: 'Lord, give me one opportunity this week and the courage to take it. In Jesus’ name, amen.',
         j: 'What is one small step you could take instead of walking past?',
-        go: 'Take one small step this week toward a need you’ve been walking past.' }
+        go: 'Take one small step this week toward a need you’ve been walking past.' },
+      { t: 'For such a time as this', ref: 'Esther 4:12-16',
+        r: ['Esther could have stayed quiet and safe in the palace. Mordecai reminded her she might have been put there for just such a time as this. Speaking up could cost her life. She went anyway: “If I perish, I perish.”',
+            'Most of us won’t face a king. But we all face moments when staying comfortable means staying silent. Justice usually costs something before it changes anything.'],
+        p: 'Lord, give me Esther’s courage. Where you’ve placed me for such a time as this, don’t let me stay quiet to stay comfortable. In Jesus’ name, amen.',
+        j: 'Where might God have placed you “for such a time as this”?',
+        j2: 'What are you afraid it would cost you to act?' },
+      { t: 'Rest and remember', ref: 'Proverbs 24:11-12',
+        r: ['Rescue those being led away. The Samaritan who stopped. Bartimaeus calling out. Counting the cost. Affect, not fix.',
+            'You can’t fix everything, and you were never asked to. Rest today in a God who sees every need and never grows weary.'],
+        p: 'Father, I can’t fix it all, but you see it all. Thank you that you never grow weary. Refresh me today, so I don’t grow weary of doing good. In Jesus’ name, amen.',
+        j: 'Where did you stop this week instead of walking past?',
+        j2: 'What did your small step cost you, and what did it give you?' }
     ]},
     { t: 'Our Call to Help Poverty & Oppression', ref: 'Proverbs 13:23; 18:23', by: 'Pastor Andrew', days: [
       { t: 'The poor man’s field', ref: 'Proverbs 13:23', r: ['A poor person’s field may produce plenty of food, but injustice sweeps it away. Poverty isn’t always about effort. Sometimes it’s about what’s taken.'],
@@ -88,7 +123,18 @@
       { t: 'Live it: move toward', ref: 'Isaiah 58:6-10', r: ['Share your bread with the hungry. Bring the homeless poor into your house. Then your light will break forth like the dawn.'],
         p: 'Lord, show me one person to move toward this week. In Jesus’ name, amen.',
         j: 'Who comes to mind when you think about moving toward someone?',
-        go: 'Spend time with someone in need this week, in person, not from a distance.' }
+        go: 'Spend time with someone in need this week, in person, not from a distance.' },
+      { t: 'Leave the edges', ref: 'Leviticus 19:9-10',
+        r: ['God told Israel not to harvest to the very edges of their fields, and not to pick up what fell. Those edges belonged to the poor and the foreigner. Generosity was built into the way they worked.',
+            'What are the edges of your life? Time, money, a spare room, a skill. Leaving room for others isn’t an afterthought in God’s economy. It’s part of the plan.'],
+        p: 'Lord, everything I have comes from you. Show me the edges of my life I could leave for someone else, and make me glad to leave them. In Jesus’ name, amen.',
+        j: 'What are the “edges” of your life that you could leave for someone else?' },
+      { t: 'Rest and remember', ref: 'Proverbs 13:23',
+        r: ['The poor man’s field. Deception, isolation, and indifference. God came near. Proximity over noise. Move toward.',
+            'Jesus moved into the neighborhood. Today, rest in the God who came near to you first, before you were ready.'],
+        p: 'Jesus, you didn’t love me from a distance. You came near. Thank you. Let me rest in your nearness today, and then go and be near to someone else. In Jesus’ name, amen.',
+        j: 'Which idea from this week changed how you see poverty?',
+        j2: 'Who did you spend time with this week, in person? What did you learn from them?' }
     ]},
     { t: 'Do Not Withhold Hope', ref: 'Proverbs 3:27-28', by: 'Pastor John', days: [
       { t: 'When it’s in your power', ref: 'Proverbs 3:27-28', r: ['Do not withhold good from those to whom it is due, when it is in your power to do it. Hope is the good we’re most responsible to not withhold.'],
@@ -108,7 +154,19 @@
       { t: 'Live it: carry hope', ref: 'Romans 15:13', r: ['May the God of hope fill you, so that you overflow with hope.'],
         p: 'God of hope, fill me until it spills over. In Jesus’ name, amen.',
         j: 'Who could use a word of hope from you this week?',
-        go: 'Reach out to someone you’ve withheld hope from: a visit, a call, or a note.' }
+        go: 'Reach out to someone you’ve withheld hope from: a visit, a call, or a note.' },
+      { t: 'New every morning', ref: 'Lamentations 3:19-24',
+        r: ['Jeremiah wrote Lamentations from the ruins of Jerusalem. He didn’t pretend things were fine. Then he chose to call something else to mind: the Lord’s faithful love never ends, and his mercies are new every morning.',
+            'Hope isn’t denial. It’s remembering who God is in the middle of what hurts. That’s the hope we get to carry to others.'],
+        p: 'Lord, your mercies are new this morning. Where I’m sitting in ruins, help me call to mind who you are. And let me carry that hope to someone who needs it. In Jesus’ name, amen.',
+        j: 'What do you need to “call to mind” about God today?',
+        j2: 'Who do you know sitting in ruins right now who needs to hear that his mercies are new?' },
+      { t: 'Rest and remember', ref: 'Proverbs 3:27-28',
+        r: ['When it’s in your power. Hope deferred. The man at the pool. A future hope. Carry hope.',
+            'Hope is a gift we receive before it’s a gift we give. Rest today, and let the God of hope fill you up again.'],
+        p: 'God of hope, fill me with joy and peace as I trust in you, so I overflow with hope by the power of the Holy Spirit. In Jesus’ name, amen.',
+        j: 'Who came to mind most often this week when you thought about withholding hope?',
+        j2: 'Did you reach out with a visit, a call, or a note? What happened?' }
     ]},
     { t: 'Father to the Fatherless, Defender of Widows', ref: 'Psalm 68:5', by: 'Pastor Andrew', days: [
       { t: 'This is God', ref: 'Psalm 68:4-6', v: 'Father to the fatherless, defender of widows — this is God, whose dwelling is holy.', ver: 'NLT',
@@ -128,7 +186,18 @@
       { t: 'Live it: a life we live', ref: 'Matthew 25:34-40', r: ['Whatever you did for the least of these, you did for me. Make this more than a series you finished. Make it a life you live.'],
         p: 'Teach us to speak up, to stay faithfully present, to pay the cost of stepping in, to move toward rather than away, to carry hope instead of hoarding it, and to see the people the world overlooks. Make this a life we live. In Jesus’ name, amen.',
         j: 'What is one concrete act of justice you sense God calling you to?',
-        go: 'Connect with a local organization like CASA or Matthew 25, or befriend someone who is overlooked, and follow through this week.' }
+        go: 'Connect with a local organization like CASA or Matthew 25, or befriend someone who is overlooked, and follow through this week.' },
+      { t: 'Because he does', ref: 'Deuteronomy 10:17-19',
+        r: ['Moses describes the God of gods, great, mighty, and awesome. In the next breath he says this God defends the fatherless and the widow and loves the foreigner. Then he tells Israel to love the foreigner too, because they were once foreigners in Egypt.',
+            'We care for the vulnerable because God does, and because we remember when we were the ones in need.'],
+        p: 'Father, you defended me when I had nothing to offer. Let me never forget it. Make me quick to love the people the world overlooks. In Jesus’ name, amen.',
+        j: 'When were you the outsider or the one in need? How does remembering that shape how you treat others?' },
+      { t: 'Rest and remember', ref: 'Psalm 68:4-6',
+        r: ['Six weeks, one thread: biblical justice is a posture of proximity. It can feel heavy, and some days it will.',
+            'But the work is God’s before it is ours. He is Father to the fatherless and defender of widows every day of the week. Rest in that today, then go back out.'],
+        p: 'Father to the fatherless, defender of widows, thank you that you never stop caring for the vulnerable. Let what I’ve learned in this series become a life I live, not just a series I finished. In Jesus’ name, amen.',
+        j: 'What is one practice from this series you want to still be doing a year from now?',
+        j2: 'Did you connect with a local organization or befriend someone overlooked? What’s your next step to follow through?' }
     ]}
   ],
   close: {

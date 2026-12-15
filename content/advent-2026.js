@@ -1,5 +1,5 @@
-/* Advent 2026: 4 weeks from Nov 29. Weeks 1-3 are written from the discussion guides (Hope, Peace, Joy); week 3 has 7 days.
-   Week 4 (Love) is a draft on the traditional Advent theme until that sermon is preached. */
+/* Advent 2026: 4 weeks from Nov 29. Weeks 1-3 are written from the discussion guides (Hope, Peace, Joy); every week has 7 days
+   (days 6-7 of weeks 1-2 added Dec 15: one more passage, then a rest day). Week 4 (Love) is a draft on the traditional Advent theme until that sermon is preached. */
 (window.IS_PROGRAMS = window.IS_PROGRAMS || []).push({
   id: 'advent26',
   name: 'Advent: Hope, Peace, Joy, Love',
@@ -38,7 +38,18 @@
         q: { x: 'The world pushes our head down… and Advent invites us to look up.', by: 'Pastor Andrew' },
         p: 'Father, when my head hangs low with worry, lift my eyes to your face. Like an evergreen, you never fade and you never leave. Draw me closer to you this Advent than I’ve ever been before. In Christ’s name, amen.',
         j: 'What pulls your head down most often? What would it look like to look up this week?',
-        go: 'Every time you see Christmas lights or an evergreen, pause and look up, and pray Isaiah 9:2 over your day. Then carry a little light to someone sitting in darkness: a text, a visit, a meal, or a prayer.' }
+        go: 'Every time you see Christmas lights or an evergreen, pause and look up, and pray Isaiah 9:2 over your day. Then carry a little light to someone sitting in darkness: a text, a visit, a meal, or a prayer.' },
+      { t: 'Simeon was waiting', ref: 'Luke 2:25-32',
+        r: ['Simeon was waiting for God to comfort Israel. The Spirit had promised he wouldn’t die before he saw the Messiah. When Mary and Joseph carried in their baby, Simeon took him in his arms and praised God.',
+            'Hope isn’t passive. Simeon kept showing up and looking up, year after year. Then one ordinary day, the promise was in his arms.'],
+        p: 'Father, like Simeon, let me keep looking up. Help me hold on to your promises until I see them come true. In Jesus’ name, amen.',
+        j: 'What promise of God are you still watching for?' },
+      { t: 'Rest and remember', ref: 'Isaiah 9:2-7',
+        r: ['Advent is a beckoning. They died waiting. Off the back of the shelf. The light always reaches you. Look up.',
+            'Light a candle today and sit by it for a few minutes. The light has come, and it is still shining.'],
+        p: 'Lord, thank you that the light always reaches me. Let me rest in your hope today, and carry a little of it to someone sitting in darkness. In Jesus’ name, amen.',
+        j: 'Where did you see the light of hope reach you or someone else this week?',
+        j2: 'Who did you carry a little light to? What happened?' }
     ]},
     { t: 'Peace in the Middle of the Trouble', ref: 'Luke 1:39-56', by: 'Pastor John', days: [
       { t: 'I heard the bells', ref: 'Luke 2:13-14', v: 'Glory to God in the highest, and on earth peace, goodwill toward men!', ver: 'NKJV',
@@ -68,7 +79,18 @@
         p: 'Yes, Lord, deliver us from the trouble. But if you choose a different path, shut the mouths of the lions and keep our hearts at rest in you. Help us receive your gift of peace today, and open it again tomorrow. In Jesus’ name, amen.',
         j: 'How do you honestly respond when God doesn’t remove the trouble you’ve been praying about?',
         j2: 'Where have you been shopping for peace the world can’t give? What would it look like to receive his gift today, and again tomorrow?',
-        go: 'Be an Elizabeth: make room for someone walking through grief, illness, or a hard season this Christmas, with a seat at your table, a phone call, or time to stay and listen. And pray John 14:27 each morning this week.' }
+        go: 'Be an Elizabeth: make room for someone walking through grief, illness, or a hard season this Christmas, with a seat at your table, a phone call, or time to stay and listen. And pray John 14:27 each morning this week.' },
+      { t: 'Not as the world gives', ref: 'John 14:25-27',
+        r: ['The night before the cross, Jesus gave his friends a gift: his own peace, not the kind the world gives. He told them not to let their hearts be troubled or afraid. And he said it on the worst night of their lives.',
+            'The world offers peace when everything is calm. Jesus offers it in the middle of the storm, and you can open it again tomorrow.'],
+        p: 'Jesus, I receive your peace today, not the kind the world gives, but yours. Settle my troubled heart. In Jesus’ name, amen.',
+        j: 'What is the difference for you between the peace the world gives and the peace Jesus gives?' },
+      { t: 'Rest and remember', ref: 'Luke 1:39-56',
+        r: ['I heard the bells. Peace while hate was strong. A seed underground. Mary stayed with Elizabeth. He shuts the lions’ mouths.',
+            'Peace isn’t the absence of trouble. It’s the presence of Jesus in it. Rest today in his presence.'],
+        p: 'Emmanuel, God with us, thank you for being present in my trouble. Let me rest in your peace today. In Jesus’ name, amen.',
+        j: 'Where did you receive the gift of Jesus’ peace this week?',
+        j2: 'Who did you make room for this week, the way Elizabeth made room for Mary?' }
     ]},
     { t: 'Joy in the Waiting', ref: 'Matthew 11:2-6', by: 'Pastor Andrew', days: [
       { t: 'The pink candle', ref: 'Philippians 4:4-7', v: 'Always be full of joy in the Lord. I say it again—rejoice! … Remember, the Lord is coming soon.', ver: 'NLT (Philippians 4:4-5)',
@@ -134,7 +156,18 @@
       { t: 'Live it: love like Christ', ref: 'Luke 2:1-7', r: ['To be changed by Christ, to love like Christ. That’s the whole point of Christmas, and of the Grove.'],
         p: 'Jesus, born in a stable, thank you for coming. Change me, and let me love like you. In your name, amen.',
         j: 'How do you want to be changed by Christ in the year ahead?',
-        go: 'Give a gift this Christmas to someone who can’t give one back.' }
+        go: 'Give a gift this Christmas to someone who can’t give one back.' },
+      { t: 'Mary treasured these things', ref: 'Luke 2:15-20',
+        r: ['The shepherds hurried to see the baby, then went out telling everyone. Mary kept all these things in her heart and thought about them often.',
+            'Christmas needs both: the shepherds’ joy that can’t stay quiet, and Mary’s quiet treasuring. Take a few minutes today to ponder what God has done this year.'],
+        p: 'Lord, thank you for all you’ve done this year. Help me treasure it like Mary, and tell it like the shepherds. In Jesus’ name, amen.',
+        j: 'What has God done this year that you want to treasure and ponder?' },
+      { t: 'Rest and remember', ref: 'Luke 2:1-20',
+        r: ['Hope, peace, joy, and love. Four weeks of waiting, and the waiting is over. The Light of the world has come.',
+            'Rest today in the love that moved toward you. To be changed by Christ, to love like Christ.'],
+        p: 'Jesus, thank you for coming. Thank you for hope, peace, joy, and love. Change me, and teach me to love like you. In Jesus’ name, amen.',
+        j: 'Of hope, peace, joy, and love, which did God grow in you most this Advent?',
+        j2: 'Who received your gift this Christmas? How did it feel to give to someone who can’t give one back?' }
     ]}
   ]
 });
