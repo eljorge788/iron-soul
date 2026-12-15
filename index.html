@@ -1089,7 +1089,7 @@ const renderStart=()=>{
 const renderFinished=r=>{
   const p=P(r.pid),sw=soonWk(r.pid);
   if(sw){const wi=p.weeks.indexOf(sw);
-    $('hero').innerHTML=`<div class="eyebrow">${esc(p.name)}</div><h2>Coming soon</h2><div class="sub">${weekLabel(p,wi,sw)} is written from Sunday’s sermon${typeof sw.soon==='string'?` (${esc(sw.soon.replace(/^After /i,'after '))})`:''}. You’re caught up.</div><p class="mission">To be changed by Christ, to love like Christ.</p>`;
+    $('hero').innerHTML=`<div class="eyebrow">${esc(p.name)}</div><h2>Coming soon</h2><div class="sub">${weekLabel(p,wi,sw)} comes ${typeof sw.soon==='string'?esc(sw.soon.replace(/^After /i,'after ')):'after Sunday’s sermon'}. You’re caught up.</div><p class="mission">To be changed by Christ, to love like Christ.</p>`;
     $('todayBody').innerHTML=`<section class="band"><div class="card"><p class="note" style="margin-top:0">Look back over the days you’ve finished, or spend a few days in a pathway while you wait.</p><div class="row"><button type="button" class="go" data-tabgo="journal">Past days</button><button type="button" data-tabgo="programs">Choose another</button></div></div></section>`+partnerHTML();return}
   $('hero').innerHTML=`<div class="eyebrow">${esc(p.name)}</div><h2>You finished it</h2><div class="sub">${F(r.pid).length} days. Make it more than a series you finished. Make it a life you live.</div>`;
   $('todayBody').innerHTML=`<section class="band"><div class="card">
