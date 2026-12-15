@@ -36,7 +36,6 @@ h1,h2,h3,.num{font-family:Oswald,Impact,system-ui,sans-serif;letter-spacing:.01e
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:34px;height:34px;border-radius:9px}
 .brand h1{font-size:24px;margin:0;font-weight:600}
-.brand .date{margin-left:auto;color:#c3ccd2;font-size:14px;text-align:right}
 .mission{color:#d9c39b;font-size:14px;margin:10px 0 0;font-style:italic;font-family:var(--serif)}
 .hero{margin-top:16px}
 .eyebrow{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#d9c39b}
@@ -175,7 +174,7 @@ footer p{margin:6px 0}
 <!-- TODAY -->
 <div class="view" id="v-today">
 <header class="top"><div class="wrap">
-  <div class="brand"><img src="icons/icon-192.png" alt=""><h1>Iron Soul</h1><div class="date" id="date"></div></div>
+  <div class="brand"><img src="icons/icon-192.png" alt=""><h1>Iron Soul</h1></div>
   <div class="runs" id="runs" role="group" aria-label="Your programs"></div>
   <div class="hero" id="hero"></div>
 </div></header>
@@ -519,7 +518,7 @@ const IronNews=(()=>{
 // What's new: add an entry at the top whenever a change users will notice ships (plain words, one line per change)
 IronNews.init({app:'iron-soul',label:'Iron Soul',mount:'newsPanel',used:()=>localStorage.getItem('ironsoul')!==null,
  list:[
- {"id":"2026-12-15","items":["Today now shows which day of the week you’re on (like Day 3 of 5), with a dot for each day and the finished ones filled in."]},
+ {"id":"2026-12-15","items":["Today now shows the week and which day of it you’re on (like Week 3 · “Joy” · Day 2 of 7), with a dot for each day and the finished ones filled in, in place of the date."]},
  {"id":"2026-12-08b","items":["A quick guided tour, plus How it works in Settings: every feature explained, with Show me buttons."]},
  {
   "id": "2026-12-08",
@@ -979,7 +978,6 @@ const PNAME={read:'Reading',pray:'Prayer',journal:'Journal'};
 
 /* ---------- Today ---------- */
 const renderToday=()=>{
-  $('date').textContent=new Date().toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'});
   const runs=$('runs');
   runs.hidden=S.runs.length<2;
   if(!manualRun&&!view){const cr=run();if(cr&&!schedToday(cr)&&!touchedToday(cr)){const alt=S.runs.find(x=>schedToday(x)&&P(x.pid));if(alt)S.cur=alt.rid}}
@@ -992,9 +990,9 @@ const renderToday=()=>{
   const d=f[i],e=ent(r.pid,i)||{},on=onParts(),len=S.set.len;
   if(i===nextIdx(r)||e.date===todayK())shareSoul(p,d,e);
   const st=streakInfo();
-  $('hero').innerHTML=`<div class="eyebrow">${esc(p.name)} · ${weekLabel(p,d.wi,d.week)}</div>
+  $('hero').innerHTML=`<div class="eyebrow">${esc(p.name)}</div>
     <h2>${esc(d.t)}</h2>
-    <div class="wkday" id="wkDay" aria-label="${p.kind==='path'?'Step':'Day'} ${d.di+1} of ${d.n} this ${p.kind==='month'?'month':unitOf(p)}"><b>${p.kind==='path'?'Step':'Day'} ${d.di+1} of ${d.n}</b>${d.n<=10?`<span class="dots" aria-hidden="true">${Array.from({length:d.n},(_,k)=>{const x=ent(r.pid,i-d.di+k);return `<span class="dot${x&&x.done?' done':''}${k===d.di?' now':''}"></span>`}).join('')}</span>`:''}</div>
+    <div class="wkday" id="wkDay" aria-label="${p.kind==='path'?'Step':'Day'} ${d.di+1} of ${d.n} this ${p.kind==='month'?'month':unitOf(p)}"><b>${p.kind==='path'||p.kind==='month'?esc(d.week.t):`Week ${d.wi+1} · “${esc(d.week.t)}”`} · ${p.kind==='path'?'Step':'Day'} ${d.di+1} of ${d.n}</b>${d.n<=10?`<span class="dots" aria-hidden="true">${Array.from({length:d.n},(_,k)=>{const x=ent(r.pid,i-d.di+k);return `<span class="dot${x&&x.done?' done':''}${k===d.di?' now':''}"></span>`}).join('')}</span>`:''}</div>
     <div class="sub">${doneCount(r.pid)} of ${f.length} done${st.cur?` · ${st.cur}-day streak`:''}</div>
     <div class="steps">${on.map(k=>`<span class="step ${e[k]?'done':''}">${e[k]?IC.check:''}${PNAME[k]}</span>`).join('')||'<span class="step">Turn on a part in Settings</span>'}</div>
     <p class="mission">To be changed by Christ, to love like Christ.</p>`;
