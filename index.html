@@ -64,6 +64,7 @@ h1,h2,h3,.num{font-family:Oswald,Impact,system-ui,sans-serif;letter-spacing:.01e
 .quote{border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin:12px 0;font-family:var(--serif);font-style:italic;font-size:17px}
 .quote span{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:13px;color:var(--mute);margin-top:4px}
 .prayer{font-family:var(--serif);font-size:18px;line-height:1.6;margin:10px 0}
+.lectio{border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin:12px 0}.lectio p{margin:0}.lectio a{color:inherit;text-decoration:underline}
 button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .go{background:var(--gold);color:#2a1d05;border:0}
@@ -222,15 +223,16 @@ footer p{margin:6px 0}
   <details class="set" open><summary>Your daily time</summary><div class="setb">
     <p class="note" style="margin-top:0">Each part is optional. Your streak counts the parts you have turned on.</p>
     <label class="toggle"><span>Reading<small>The passage, a short reflection and a quote from the sermon</small></span><input type="checkbox" data-part="read"></label>
-    <label class="toggle"><span>Prayer<small>A guided prayer, Lectio 365, and your prayer list</small></span><input type="checkbox" data-part="pray"></label>
+    <label class="toggle"><span>Prayer<small>A guided prayer, Lectio 365, the Daily Office, and your prayer list</small></span><input type="checkbox" data-part="pray"></label>
     <label class="toggle"><span>Journal<small>One question to answer, and a Take it further step</small></span><input type="checkbox" data-part="journal"></label>
     <p style="margin:14px 0 0;font-weight:600">Length</p>
     <div class="seg" id="lenSeg"><button type="button" data-len="quick">Quick · 5 min</button><button type="button" data-len="std">Standard · 10</button><button type="button" data-len="deep">Deep · 20</button></div>
     <p class="note" id="lenNote"></p>
   </div></details>
   <details class="set"><summary>Prayer</summary><div class="setb">
-    <p class="note" style="margin-top:0">The Grove prays through Scripture together every day with the free Lectio 365 app. Use it here, use Iron Soul's prayers, or have both on hand.</p>
+    <p class="note" style="margin-top:0">The Grove prays through Scripture together every day with the free Lectio 365 app. Iron Soul can remind you to open it each day, show its own prayer, or both.</p>
     <div class="seg" id="praySeg"><button type="button" data-pm="own">Iron Soul</button><button type="button" data-pm="lectio">Lectio 365</button><button type="button" data-pm="both">Both</button></div>
+    <label class="toggle" style="margin-top:14px"><span>Daily Office<small>Morning or Evening Prayer from the Book of Common Prayer (2019), with today's psalms and readings. Opens the free Daily Office site or app.</small></span><input type="checkbox" id="bcp"></label>
   </div></details>
   <details class="set"><summary>Bible version</summary><div class="setb">
     <p class="note" style="margin-top:0">"Read the whole passage" opens Bible Gateway in this version. Verses quoted in the app keep the version they were quoted from.</p>
@@ -518,6 +520,7 @@ const IronNews=(()=>{
 // What's new: add an entry at the top whenever a change users will notice ships (plain words, one line per change)
 IronNews.init({app:'iron-soul',label:'Iron Soul',mount:'newsPanel',used:()=>localStorage.getItem('ironsoul')!==null,
  list:[
+ {"id":"2026-12-15e","items":["Lectio 365 now reminds you to open the app each day, with a link to get the app if you don’t have it (Today, Prayer).","You can add the Daily Office from the Book of Common Prayer: Morning, Midday or Evening Prayer for the time of day (Settings, Prayer)."]},
  {"id":"2026-12-15d","items":["A sermon week that hasn’t been preached yet now shows as Coming soon instead of a draft. Advent week 4, Love, is written after the Dec 20 sermon (Programs, Advent)."]},
  {"id":"2026-12-15c","items":["Every sermon series now runs seven-day weeks: each week has a new sixth day on one more passage and a seventh day to rest and look back (Programs, See all days).","Series now come up every day. If you were doing a series on weekdays only, it’s now set to every day; tap Change days on its card in Programs to set it back.","If you’re partway through a series, your progress stays put and Today carries on where you were. The new days in earlier weeks are waiting under See all days."]},
  {"id":"2026-12-15b","items":["Advent week 3, Joy in the Waiting, is written from Sunday’s sermon and now runs a full seven days (Programs, Advent)."]},
@@ -756,7 +759,7 @@ IronTour.init({app:'iron-soul',label:"Iron Soul",tabSel:"button[data-tab=\"%\"]"
 },
 {
 "t": "Lectio 365",
-"x": "Pray with the Lectio 365 app, Iron Soul's prayers, or both.",
+"x": "Get a daily reminder to pray with the Lectio 365 app, Iron Soul's own prayer, or both. You can also add the Daily Office from the Book of Common Prayer.",
 "tab": "set",
 "sel": "#praySeg",
 "open": true
@@ -856,14 +859,14 @@ IronTour.init({app:'iron-soul',label:"Iron Soul",tabSel:"button[data-tab=\"%\"]"
 <script>
 {
 /* ---------- storage ----------
-   ironsoul = {v:1, set:{parts:{read,pray,journal}, len, pm, ver, partners, theme},
+   ironsoul = {v:1, set:{parts:{read,pray,journal}, len, pm, ver, partners, bcp, theme},
      runs:[{rid, pid, start, pos}], cur: rid, ended:[{rid, pid, start, end}],
      ent:{"pid:idx": {read, pray, journal, go (timestamps), ja, ja2 (journal text), date (YYYY-MM-DD the day was finished), done, skip}},
      mig:{flag:1} one-time migrations already applied (see RESHAPE),
      prayers:[{id, t, ts, ans, note}], ach:{id: ts}}
    Keep these shapes backward compatible: never rename a key, never drop a program id or reorder a program's days. */
 const KEY='ironsoul';
-const DEF_SET={parts:{read:true,pray:true,journal:true},len:'std',pm:'both',ver:'ESV',partners:false,theme:'auto'};
+const DEF_SET={parts:{read:true,pray:true,journal:true},len:'std',pm:'both',ver:'ESV',partners:false,bcp:false,theme:'auto'};
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
 const FIRST_RUN=!S;
@@ -927,6 +930,12 @@ const PARTS=['read','pray','journal'];
 const onParts=()=>PARTS.filter(p=>S.set.parts[p]);
 const bgLink=(ref)=>'https://www.biblegateway.com/passage/?search='+encodeURIComponent(ref)+'&version='+encodeURIComponent(S.set.ver);
 const LECTIO='https://lectio365.com/';
+const BCP='https://www.dailyoffice2019.com/';
+function lectioGet(){const u=navigator.userAgent||'';
+  if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&'ontouchend' in document))return 'https://apps.apple.com/app/id1483974820';
+  if(/Android/.test(u))return 'https://play.google.com/store/apps/details?id=com.prayer247.lectio365';
+  return LECTIO}
+function officeName(){const h=new Date().getHours();return h<11?'Morning Prayer':h<14?'Midday Prayer':h<20?'Evening Prayer':'Compline'}
 const applyTheme=()=>{const t=S.set.theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme};
 
 /* ---------- runs ---------- */
@@ -1052,7 +1061,8 @@ const renderToday=()=>{
     const pm=S.set.pm;const open=S.prayers.filter(x=>!x.ans);
     h+=`<section class="band"><div class="card" id="c-pray"><h3>${IC.pray}Prayer ${e.pray?'<span class="tag ok">Done</span>':''}</h3>
       ${pm!=='lectio'?`<p class="prayer">${esc(d.p)}</p>`:''}
-      ${pm!=='own'?`<div class="row"><a class="btn${pm==='lectio'?' go':''}" href="${LECTIO}" target="_blank" rel="noopener">Pray with Lectio 365</a><span class="note" style="margin:0">With the Grove and believers around the world</span></div>`:''}
+      ${pm!=='own'?`<div class="lectio"><p><b>Open Lectio 365 today.</b> Pray today's devotion in the app, with the Grove and believers around the world.</p><p class="note" style="margin:4px 0 0">No app? <a href="${lectioGet()}" target="_blank" rel="noopener">Get Lectio 365 free</a> or visit <a href="${LECTIO}" target="_blank" rel="noopener">lectio365.com</a>.</p></div>`:''}
+      ${S.set.bcp?`<div class="row"><a class="btn" href="${BCP}" target="_blank" rel="noopener">Pray ${officeName()}</a><span class="note" style="margin:0">The Daily Office, Book of Common Prayer</span></div>`:''}
       ${open.length&&len!=='quick'?`<p class="note">Also pray for:</p><ul class="plist">${open.slice(0,6).map(x=>`<li><span>${esc(x.t)}</span></li>`).join('')}</ul>`:''}
       <div class="row"><button type="button" class="donebtn grow" data-mark="pray" aria-pressed="${!!e.pray}">${e.pray?'Prayed ✓':'Mark as prayed'}</button></div></div></section>`;
   }
@@ -1225,7 +1235,7 @@ const renderSet=()=>{
   $('lenNote').textContent=LEN_NOTE[S.set.len]||'';
   document.querySelectorAll('#praySeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===S.set.pm));
   document.querySelectorAll('#themeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===S.set.theme));
-  $('verSel').value=S.set.ver;$('partners').checked=!!S.set.partners;
+  $('verSel').value=S.set.ver;$('partners').checked=!!S.set.partners;$('bcp').checked=!!S.set.bcp;
 };
 
 /* ---------- tabs ---------- */
@@ -1268,6 +1278,7 @@ document.addEventListener('change',ev=>{
   if(t.dataset.part){S.set.parts[t.dataset.part]=t.checked;save();render();return}
   if(t.id==='verSel'){S.set.ver=t.value;save();return}
   if(t.id==='partners'){S.set.partners=t.checked;save();return}
+  if(t.id==='bcp'){S.set.bcp=t.checked;save();render();return}
   if(t.id==='bkLoad'&&t.files[0]){restore(t.files[0]);t.value=''}
 });
 let jT;
