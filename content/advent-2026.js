@@ -1,5 +1,5 @@
 /* Advent 2026: 4 weeks from Nov 29. Weeks 1-3 are written from the discussion guides (Hope, Peace, Joy); every week has 7 days
-   (days 6-7 of weeks 1-2 added Dec 15: one more passage, then a rest day). Week 4 (Love) is a draft on the traditional Advent theme until that sermon is preached. */
+   (days 6-7 of weeks 1-2 added Dec 15: one more passage, then a rest day). Week 4 (Love) is a Coming soon week (soon:true, no days) until that sermon is preached; then its 7 days are written in place. */
 (window.IS_PROGRAMS = window.IS_PROGRAMS || []).push({
   id: 'advent26',
   name: 'Advent: Hope, Peace, Joy, Love',
@@ -138,36 +138,6 @@
         j2: 'Who could you invite to join you on Christmas Eve, or bring joy to this week?',
         go: 'Devote Daily (John 15:5): each evening, write down one piece of evidence you saw of God that day. Engage Missionally (Matthew 28:19-20): drop off your CASA gifts (due Wednesday, Dec 16), and invite someone to join us Christmas Eve at 4:30.' }
     ]},
-    { t: 'Love', ref: 'John 3:16', by: 'Draft until Dec 20 sermon', draft: true, days: [
-      { t: 'For God so loved', ref: 'John 3:16-17', v: 'For God so loved the world that he gave his one and only Son.', ver: 'NIV',
-        r: ['Christmas is love that moved. God didn’t love from a distance; he came.'],
-        p: 'Father, thank you that you loved the world, and me, enough to come. In Jesus’ name, amen.',
-        j: 'How has God’s love moved toward you this year?' },
-      { t: 'The Word became flesh', ref: 'John 1:1-14', v: 'The Word became human and made his home among us.', ver: 'NLT (John 1:14)',
-        r: ['The gospel is a story of proximity. God came near.'],
-        p: 'Jesus, thank you for making your home among us. Make your home in me. In your name, amen.',
-        j: 'Who is God asking you to come near to?' },
-      { t: 'Love that is patient and kind', ref: '1 Corinthians 13:4-7', r: ['Holiday stress can bring out the worst in us. Love is patient and kind, especially with the people closest to us.'],
-        p: 'Lord, make me patient and kind with the people I’ll see this Christmas. In Jesus’ name, amen.',
-        j: 'Where do you most need patience this week?' },
-      { t: 'We love because', ref: '1 John 4:7-12', r: ['Beloved, let us love one another, for love is from God. We love because he first loved us.'],
-        p: 'Father, fill me with your love so that I can give it away. In Jesus’ name, amen.',
-        j: 'Who is hardest for you to love right now? What would one loving act look like?' },
-      { t: 'Live it: love like Christ', ref: 'Luke 2:1-7', r: ['To be changed by Christ, to love like Christ. That’s the whole point of Christmas, and of the Grove.'],
-        p: 'Jesus, born in a stable, thank you for coming. Change me, and let me love like you. In your name, amen.',
-        j: 'How do you want to be changed by Christ in the year ahead?',
-        go: 'Give a gift this Christmas to someone who can’t give one back.' },
-      { t: 'Mary treasured these things', ref: 'Luke 2:15-20',
-        r: ['The shepherds hurried to see the baby, then went out telling everyone. Mary kept all these things in her heart and thought about them often.',
-            'Christmas needs both: the shepherds’ joy that can’t stay quiet, and Mary’s quiet treasuring. Take a few minutes today to ponder what God has done this year.'],
-        p: 'Lord, thank you for all you’ve done this year. Help me treasure it like Mary, and tell it like the shepherds. In Jesus’ name, amen.',
-        j: 'What has God done this year that you want to treasure and ponder?' },
-      { t: 'Rest and remember', ref: 'Luke 2:1-20',
-        r: ['Hope, peace, joy, and love. Four weeks of waiting, and the waiting is over. The Light of the world has come.',
-            'Rest today in the love that moved toward you. To be changed by Christ, to love like Christ.'],
-        p: 'Jesus, thank you for coming. Thank you for hope, peace, joy, and love. Change me, and teach me to love like you. In Jesus’ name, amen.',
-        j: 'Of hope, peace, joy, and love, which did God grow in you most this Advent?',
-        j2: 'Who received your gift this Christmas? How did it feel to give to someone who can’t give one back?' }
-    ]}
+    { t: 'Love', soon: 'After the Dec 20 sermon', days: [] }
   ]
 });
