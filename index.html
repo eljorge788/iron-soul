@@ -518,6 +518,7 @@ const IronNews=(()=>{
 // What's new: add an entry at the top whenever a change users will notice ships (plain words, one line per change)
 IronNews.init({app:'iron-soul',label:'Iron Soul',mount:'newsPanel',used:()=>localStorage.getItem('ironsoul')!==null,
  list:[
+ {"id":"2026-12-15d","items":["A sermon week that hasn’t been preached yet now shows as Coming soon instead of a draft. Advent week 4, Love, is written after the Dec 20 sermon (Programs, Advent)."]},
  {"id":"2026-12-15c","items":["Every sermon series now runs seven-day weeks: each week has a new sixth day on one more passage and a seventh day to rest and look back (Programs, See all days).","Series now come up every day. If you were doing a series on weekdays only, it’s now set to every day; tap Change days on its card in Programs to set it back.","If you’re partway through a series, your progress stays put and Today carries on where you were. The new days in earlier weeks are waiting under See all days."]},
  {"id":"2026-12-15b","items":["Advent week 3, Joy in the Waiting, is written from Sunday’s sermon and now runs a full seven days (Programs, Advent)."]},
  {"id":"2026-12-15","items":["Today now shows the week and which day of it you’re on (like Week 3 · “Joy” · Day 2 of 7), with a dot for each day and the finished ones filled in, in place of the date."]},
@@ -932,6 +933,9 @@ const applyTheme=()=>{const t=S.set.theme;if(t==='light'||t==='dark')document.do
 const run=()=>S.runs.find(r=>r.rid===S.cur)||S.runs[0];
 // skip:1 marks a day added to a week the person had already moved past; Today doesn't send them back to it
 const nextIdx=r=>{const f=F(r.pid);for(let i=0;i<f.length;i++){const e=ent(r.pid,i);if(!e||(!e.done&&!e.skip))return i}return f.length};
+// a week with soon (no days yet) is the next sermon, written after it's preached; a program with one isn't finished
+const soonWk=pid=>{const p=P(pid);return p&&(p.weeks||[]).find(w=>w.soon)};
+const finished=pid=>!soonWk(pid)&&F(pid).length>0&&doneCount(pid)>=F(pid).length;
 const doneCount=pid=>F(pid).filter((_,i)=>{const e=ent(pid,i);return e&&e.done}).length;
 // Scheduling: run.days = weekdays (0=Sun) the program's sessions fall on; missing = every day.
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -947,7 +951,7 @@ const startProg=(pid,days)=>{
   const ex=S.runs.find(r=>r.pid===pid);if(ex){S.cur=ex.rid;save();showTab('today');return}
   const r={rid:uid(),pid,start:todayK(),days:(days&&days.length?days:defDays(P(pid))).slice().sort()};S.runs.push(r);S.cur=r.rid;view=null;manualRun=true;save();showTab('today');toast('Started '+P(pid).name+' · '+daysTxt(r.days));
 };
-const endRun=rid=>{const i=S.runs.findIndex(r=>r.rid===rid);if(i<0)return;const r=S.runs[i];S.ended.unshift({rid:r.rid,pid:r.pid,start:r.start,end:todayK(),done:doneCount(r.pid)>=F(r.pid).length});S.runs.splice(i,1);if(S.cur===rid)S.cur=S.runs[0]&&S.runs[0].rid;save()};
+const endRun=rid=>{const i=S.runs.findIndex(r=>r.rid===rid);if(i<0)return;const r=S.runs[i];S.ended.unshift({rid:r.rid,pid:r.pid,start:r.start,end:todayK(),done:finished(r.pid)});S.runs.splice(i,1);if(S.cur===rid)S.cur=S.runs[0]&&S.runs[0].rid;save()};
 // which day Today shows: one you worked on today in this program, else the next one not done
 let view=null; // {pid, idx} when the person opened a specific day
 const shownIdx=r=>{
@@ -968,7 +972,7 @@ const mark=(pid,i,part)=>{
   save();
   const r=S.runs.find(x=>x.pid===pid);
   if(!was&&e.done){
-    if(r&&nextIdx(r)>=F(pid).length){toast('You finished '+P(pid).name+'!');}
+    if(r&&nextIdx(r)>=F(pid).length){toast(soonWk(pid)?'Week done. The next week is coming soon.':'You finished '+P(pid).name+'!');}
     else toast('Day complete. See you tomorrow.');
   }
   render();
@@ -1029,7 +1033,7 @@ const renderToday=()=>{
   if(d.week.draft)h+=`<section class="band"><p class="note" style="margin:0"><span class="tag draft">Draft</span> This week is written ahead of the sermon and will be updated after Sunday.</p></section>`;
   if(e.done&&!view){
     const ni=nextIdx(r);
-    h+=`<section class="band"><div class="card complete"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 2 2.5 3.2 2.5 4.8A2.5 2.5 0 0 1 12 10.3a2.5 2.5 0 0 1-2.5-2.5C9.5 6.2 10.5 5 12 3z"/><rect x="8" y="12" width="8" height="9" rx="1.5"/></svg><h3>Today is done</h3><p class="note">Well done. Come back tomorrow for ${ni<f.length?'“'+esc(f[ni].t)+'”':'the last word'}.</p>${ni<f.length?`<div class="row" style="justify-content:center"><button type="button" class="ghost" data-open="${esc(r.pid)}:${ni}">Read ahead</button></div>`:''}</div></section>`;
+    h+=`<section class="band"><div class="card complete"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 2 2.5 3.2 2.5 4.8A2.5 2.5 0 0 1 12 10.3a2.5 2.5 0 0 1-2.5-2.5C9.5 6.2 10.5 5 12 3z"/><rect x="8" y="12" width="8" height="9" rx="1.5"/></svg><h3>Today is done</h3><p class="note">Well done. ${ni<f.length?'Come back tomorrow for “'+esc(f[ni].t)+'”.':soonWk(r.pid)?'You’re caught up. Next week is coming soon, after Sunday’s sermon.':'Come back tomorrow for the last word.'}</p>${ni<f.length?`<div class="row" style="justify-content:center"><button type="button" class="ghost" data-open="${esc(r.pid)}:${ni}">Read ahead</button></div>`:''}</div></section>`;
   }
   if(view)h+=`<section class="band"><div class="row" style="margin:0"><button type="button" class="ghost" id="backToday">← Back to today</button></div></section>`;
   // Reading
@@ -1083,7 +1087,10 @@ const renderStart=()=>{
   $('todayBody').innerHTML=`<section class="band prog">${PROGS.map(progCard).join('')}</section>`+partnerHTML();
 };
 const renderFinished=r=>{
-  const p=P(r.pid);
+  const p=P(r.pid),sw=soonWk(r.pid);
+  if(sw){const wi=p.weeks.indexOf(sw);
+    $('hero').innerHTML=`<div class="eyebrow">${esc(p.name)}</div><h2>Coming soon</h2><div class="sub">${weekLabel(p,wi,sw)} is written from Sunday’s sermon${typeof sw.soon==='string'?` (${esc(sw.soon.replace(/^After /i,'after '))})`:''}. You’re caught up.</div><p class="mission">To be changed by Christ, to love like Christ.</p>`;
+    $('todayBody').innerHTML=`<section class="band"><div class="card"><p class="note" style="margin-top:0">Look back over the days you’ve finished, or spend a few days in a pathway while you wait.</p><div class="row"><button type="button" class="go" data-tabgo="journal">Past days</button><button type="button" data-tabgo="programs">Choose another</button></div></div></section>`+partnerHTML();return}
   $('hero').innerHTML=`<div class="eyebrow">${esc(p.name)}</div><h2>You finished it</h2><div class="sub">${F(r.pid).length} days. Make it more than a series you finished. Make it a life you live.</div>`;
   $('todayBody').innerHTML=`<section class="band"><div class="card">
     ${p.close?`<label class="q">${esc(p.close.j)}</label><p class="prayer">${esc(p.close.p)}</p>`:''}
@@ -1133,14 +1140,14 @@ const progCard=p=>{
     ${pk?pickerHTML(r?r.rid:p.id,r?'Save days':'Start'):
       `<div class="row">${r?`<button type="button" class="go" data-cont="${esc(r.rid)}">Continue</button><button type="button" data-chdays="${esc(r.rid)}">Change days</button>`:full?'':`<button type="button" class="go" data-start="${esc(p.id)}">${dc?'Pick up again':'Start'}</button>`}</div>`}
     <details class="wk"><summary>See all ${p.kind==='path'?'steps':'days'}</summary>
-      ${p.weeks.map((w,wi)=>`<details class="wk"><summary><span>${weekLabel(p,wi,w)} ${w.draft?'<span class="tag draft">Draft</span>':''}</span><span class="meta" style="margin:0">${esc(w.ref||'')}</span></summary><ul class="dlist">${w.days.map((d,di)=>{const i=f.findIndex(x=>x.wi===wi&&x.di===di);const e=ent(p.id,i);return `<li><span class="chk ${e&&e.done?'on':''}"></span>${esc(d.t)}<button type="button" data-open="${esc(p.id)}:${i}">Open</button></li>`}).join('')}</ul></details>`).join('')}
+      ${p.weeks.map((w,wi)=>`<details class="wk"><summary><span>${weekLabel(p,wi,w)} ${w.draft?'<span class="tag draft">Draft</span>':''}${w.soon?'<span class="tag draft">Coming soon</span>':''}</span><span class="meta" style="margin:0">${esc(w.ref||'')}</span></summary><ul class="dlist">${w.days.map((d,di)=>{const i=f.findIndex(x=>x.wi===wi&&x.di===di);const e=ent(p.id,i);return `<li><span class="chk ${e&&e.done?'on':''}"></span>${esc(d.t)}<button type="button" data-open="${esc(p.id)}:${i}">Open</button></li>`}).join('')}</ul></details>`).join('')}
       ${p.soon?`<p class="note">${esc(p.soon)}</p>`:''}
     </details>
     ${r?`<div class="row"><button type="button" class="ghost" data-end="${esc(r.rid)}">End this ${p.kind==='path'?'pathway':'program'}</button></div>`:''}
   </div>`;
 };
 const SECS=[['series','Sermon series','Each series follows the Grove’s sermons, a week per sermon.'],['season','Seasons',''],['month','Monthly',''],['path','Pathways','Step-by-step foundations built on what the Grove believes and how we live it together. Start with the Basics.']];
-const isFin=p=>F(p.id).length&&doneCount(p.id)>=F(p.id).length;
+const isFin=p=>finished(p.id);
 const foldSec=(key,title,note,ps)=>{if(!ps.length)return '';const fold=(S.set.fold||{})[key];
   return `<details class="psec" data-fold="${key}" ${fold?'':'open'}><summary><h2>${title}</h2><span class="cnt">${ps.length}</span></summary>${note?`<p class="note" style="margin:0">${note}</p>`:''}${ps.map(progCard).join('')}</details>`};
 const renderPrograms=()=>{
@@ -1197,7 +1204,7 @@ const ACH=[
 const PATHS8=['grace','creed','devote','pursue','counsel','authentic','admonish','engage'];
 const achCtx=()=>{
   const st=streakInfo(),es=Object.values(S.ent);
-  const fin=pid=>F(pid).length&&doneCount(pid)>=F(pid).length?1:0;
+  const fin=pid=>finished(pid)?1:0;
   const lvl=(pid,wi)=>{const f=F(pid),ix=f.map((d,i)=>d.wi===wi?i:-1).filter(i=>i>=0);return ix.length&&ix.every(i=>(ent(pid,i)||{}).done)?1:0};
   return{days:st.days,best:st.best,ja:es.filter(e=>e&&e.ja&&e.ja.trim()).length,go:es.filter(e=>e&&e.go).length,ans:S.prayers.filter(x=>x.ans).length,
     progs:PROGS.filter(p=>fin(p.id)).length,yfg:fin('yfg'),adv:fin('advent26'),fin,lvl};

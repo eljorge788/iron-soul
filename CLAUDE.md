@@ -10,7 +10,10 @@ GitHub Pages at https://eljorge788.github.io/iron-soul/
   index.html and listed in `CORE` in `sw.js`. Program: `{id, name, kind, when, desc, art, weeks:[{t, ref, by, draft?, days:[day]}], close?}`.
   Day: `t` title, `ref` passage, `v` verse text + `ver` its version (only text quoted from the guides or checked), `r` reflection
   paragraphs, `q` `{x, by}` sermon quote, `p` prayer, `j` journal question, `j2` deeper question (Deep length), `go` Take it further.
-  A week with `draft:true` shows a Draft tag until the sermon is preached and the week is rewritten.
+  Don't draft placeholder weeks ahead of a sermon (Chris, Dec 15 2026). The next unpreached week of a current series is
+  `{t, soon:'After the Dec 20 sermon', days:[]}`: Programs shows it with a Coming soon tag, and Today shows a Coming soon card
+  once the person is caught up (a program with a soon week never counts as finished). When the sermon is written, fill its 7 days
+  in place and remove `soon` (it's the last week, so no day positions move). `draft:true` (Draft tag) remains only for old data.
 - Every week is 7 days (Dec 15 2026; Chris's call): series and season weeks run days 1-5 from the sermon guide, day 6 one more passage on the theme,
   day 7 "Rest and remember" (looks back over the week). New sermon weeks are written as 7 days. All kinds default to every day; a program can set `days:[0-6]`.
 - Changing the length of a published week shifts day positions: add a `RESHAPE` entry in index.html (`[flag, pid, old week lengths, new]`),
