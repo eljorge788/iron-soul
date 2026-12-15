@@ -42,6 +42,12 @@ h1,h2,h3,.num{font-family:Oswald,Impact,system-ui,sans-serif;letter-spacing:.01e
 .eyebrow{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#d9c39b}
 .hero h2{font-size:clamp(28px,8vw,40px);margin:4px 0 6px;font-weight:600;line-height:1.1;color:#fff}
 .hero .sub{color:#c3ccd2;font-size:15px}
+.wkday{display:flex;align-items:center;gap:10px;margin:10px 0 4px;flex-wrap:wrap}
+.wkday b{font-size:15px;font-weight:700;color:#fff;letter-spacing:.02em}
+.wkday .dots{display:flex;gap:6px}
+.wkday .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45)}
+.wkday .dot.done{background:var(--gold);border-color:var(--gold)}
+.wkday .dot.now{box-shadow:0 0 0 2px #1B2328,0 0 0 3.5px #fff}
 .steps{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .step{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2)}
 .step.done{background:var(--gold);color:#2a1d05;border-color:var(--gold)}
@@ -513,6 +519,7 @@ const IronNews=(()=>{
 // What's new: add an entry at the top whenever a change users will notice ships (plain words, one line per change)
 IronNews.init({app:'iron-soul',label:'Iron Soul',mount:'newsPanel',used:()=>localStorage.getItem('ironsoul')!==null,
  list:[
+ {"id":"2026-12-15","items":["Today now shows which day of the week you’re on (like Day 3 of 5), with a dot for each day and the finished ones filled in."]},
  {"id":"2026-12-08b","items":["A quick guided tour, plus How it works in Settings: every feature explained, with Show me buttons."]},
  {
   "id": "2026-12-08",
@@ -615,7 +622,7 @@ IronTour.init({app:'iron-soul',label:"Iron Soul",tabSel:"button[data-tab=\"%\"]"
 "tab": "today",
 "sel": "#hero",
 "t": "Today",
-"x": "Your daily time for the program you're in, starting with today's passage."
+"x": "Your daily time for the program you're in. The line under the title shows which day of the week you're on, with a dot for each day."
 },
 {
 "tab": "today",
@@ -987,7 +994,8 @@ const renderToday=()=>{
   const st=streakInfo();
   $('hero').innerHTML=`<div class="eyebrow">${esc(p.name)} · ${weekLabel(p,d.wi,d.week)}</div>
     <h2>${esc(d.t)}</h2>
-    <div class="sub">${p.kind==='path'?'Step':'Day'} ${d.di+1} of ${d.n} · ${doneCount(r.pid)} of ${f.length} done${st.cur?` · ${st.cur}-day streak`:''}</div>
+    <div class="wkday" id="wkDay" aria-label="${p.kind==='path'?'Step':'Day'} ${d.di+1} of ${d.n} this ${p.kind==='month'?'month':unitOf(p)}"><b>${p.kind==='path'?'Step':'Day'} ${d.di+1} of ${d.n}</b>${d.n<=10?`<span class="dots" aria-hidden="true">${Array.from({length:d.n},(_,k)=>{const x=ent(r.pid,i-d.di+k);return `<span class="dot${x&&x.done?' done':''}${k===d.di?' now':''}"></span>`}).join('')}</span>`:''}</div>
+    <div class="sub">${doneCount(r.pid)} of ${f.length} done${st.cur?` · ${st.cur}-day streak`:''}</div>
     <div class="steps">${on.map(k=>`<span class="step ${e[k]?'done':''}">${e[k]?IC.check:''}${PNAME[k]}</span>`).join('')||'<span class="step">Turn on a part in Settings</span>'}</div>
     <p class="mission">To be changed by Christ, to love like Christ.</p>`;
   let h='';
