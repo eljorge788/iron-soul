@@ -513,6 +513,7 @@ const IronNews=(()=>{
 // What's new: add an entry at the top whenever a change users will notice ships (plain words, one line per change)
 IronNews.init({app:'iron-soul',label:'Iron Soul',mount:'newsPanel',used:()=>localStorage.getItem('ironsoul')!==null,
  list:[
+ {"id":"2026-12-15","items":["Advent week 3, Joy in the Waiting, is written from Sunday’s sermon and now runs a full seven days (Programs, Advent)."]},
  {"id":"2026-12-08b","items":["A quick guided tour, plus How it works in Settings: every feature explained, with Show me buttons."]},
  {
   "id": "2026-12-08",
@@ -868,8 +869,13 @@ const norm=()=>{
   S.prayers=Array.isArray(S.prayers)?S.prayers:[];
   S.ach=S.ach&&typeof S.ach==='object'?S.ach:{};
 };
+// One-time moves of saved day positions when a draft week changes length (mig flags in the data, so backups migrate too).
+// Advent 2026 week 3 grew from 5 to 7 days: saved week 4 days move from 15-19 to 17-21.
+const migrate=d=>{d.mig=d.mig&&typeof d.mig==='object'?d.mig:{};if(d.mig.adv26w3)return d;const e=d.ent&&typeof d.ent==='object'?d.ent:{};
+  for(let i=19;i>=15;i--){const k='advent26:'+i;if(e[k]){e['advent26:'+(i+2)]=e[k];delete e[k]}}d.mig.adv26w3=1;return d};
 norm();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this phone. Storage may be full.')}};
+if(!(S.mig&&S.mig.adv26w3)){migrate(S);if(!FIRST_RUN)save()}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 
 /* ---------- helpers ---------- */
@@ -1246,6 +1252,7 @@ $('ibPanel').closest('details').addEventListener('toggle',e=>{if(e.target.open)I
 // Restore merges: entries and prayers are added, nothing here is deleted.
 const merge=(d)=>{
   if(!d||typeof d!=='object')throw new Error('bad');
+  d=migrate(JSON.parse(JSON.stringify(d)));
   Object.entries(d.ent||{}).forEach(([k,e])=>{if(!e||typeof e!=='object')return;const cur=S.ent[k]||{};const m=Object.assign({},e,cur);['ja','ja2'].forEach(f=>{if(e[f]&&cur[f]&&e[f]!==cur[f]&&!cur[f].includes(e[f]))m[f]=cur[f]+'\n\n'+e[f]});S.ent[k]=m});
   (d.prayers||[]).forEach(p=>{if(!p||!p.id)return;const cur=S.prayers.find(x=>x.id===p.id);if(!cur){S.prayers.push(p);return}
     if(p.ans&&!cur.ans)cur.ans=p.ans;if(p.note&&p.note!==cur.note&&!(cur.note||'').includes(p.note))cur.note=cur.note?cur.note+'\n\n'+p.note:p.note});
