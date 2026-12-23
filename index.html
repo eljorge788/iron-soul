@@ -393,6 +393,34 @@ const IronBackup=(()=>{
 })();
 /* ==== end IronBackup ==== */
 
+/* ==== IronSafe: never pretend a save worked (shared by Arc & Iron, Iron Canteen, Iron Soul; keep the three copies the same) ====
+   fail(): the phone refused a save: a red bar stays up until a save works (ok()); Try again calls the app's retry().
+   setAside(key, raw): saved data that can't be read is copied to <key>-damaged before anything can overwrite it; damaged(key)
+   then shows a bar that leads to the automatic copies until it is dismissed (localStorage `safe-<key>`). */
+const IronSafe=(()=>{
+  let bar=null,failing=false,C={retry(){},open(){}},dam=null;
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  function draw(){if(!document.body){document.addEventListener('DOMContentLoaded',draw,{once:true});return}
+    if(!failing&&!dam){if(bar)bar.hidden=true;return}
+    if(!bar){bar=document.createElement('div');bar.className='sf-bar';bar.setAttribute('role','alert');document.body.appendChild(bar);
+      bar.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.safe;if(a==='retry')C.retry();if(a==='open')C.open();
+        if(a==='ok'){try{localStorage.setItem('safe-'+dam,String((get(dam+'-damaged')||'').length))}catch(x){}dam=null;draw()}})}
+    bar.hidden=false;
+    bar.innerHTML=failing?'<p><b>NOT saved.</b> This phone refused to store your latest changes, most likely because storage is full. Keep the app open, free up some space, then try again.</p><div><button type="button" data-safe="retry">Try again</button></div>'
+      :'<p><b>Your saved data could not be read.</b> The damaged copy was set aside. Restore an automatic copy from before today to get your history back.</p><div><button type="button" data-safe="open">Show the copies</button><button type="button" data-safe="ok">Dismiss</button></div>'}
+  function fail(){failing=true;draw()}
+  function ok(){if(failing){failing=false;draw()}}
+  function setAside(k,raw){try{if(raw)localStorage.setItem(k+'-damaged',raw)}catch(e){}}
+  function damaged(k){const d=get(k+'-damaged');if(d&&get('safe-'+k)!==String(d.length)){dam=k;draw()}}
+  if(!document.getElementById('sf-style')){const s=document.createElement('style');s.id='sf-style';s.textContent=
+    `.sf-bar{position:fixed;top:0;left:0;right:0;z-index:10001;background:#9B2C2C;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;font:15px/1.4 system-ui,-apple-system,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+    .sf-bar[hidden]{display:none}.sf-bar p{margin:0 auto 8px;max-width:640px}.sf-bar div{max-width:640px;margin:0 auto;display:flex;gap:8px}
+    .sf-bar button{font:inherit;font-weight:600;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid #fff;background:#fff;color:#7A1F1F;cursor:pointer}.sf-bar button+button{background:transparent;color:#fff}`;
+    (document.head||document.documentElement).appendChild(s)}
+  return{init:c=>{C=Object.assign(C,c)},fail,ok,setAside,damaged,failing:()=>failing};
+})();
+/* ==== end IronSafe ==== */
+
 IronBackup.init({app:'iron-soul',label:'Iron Soul',what:'readings, prayers and journal',mount:'ibPanel',
   own:k=>k==='ironsoul',
   file:()=>bkData(),fileName:()=>'iron-soul-backup-'+IronBackup._dayKey()+'.json',
@@ -520,6 +548,7 @@ const IronNews=(()=>{
 // What's new: add an entry at the top whenever a change users will notice ships (plain words, one line per change)
 IronNews.init({app:'iron-soul',label:'Iron Soul',mount:'newsPanel',used:()=>localStorage.getItem('ironsoul')!==null,
  list:[
+ {"id":"2026-12-23s","items":["If your phone refuses to save, usually because storage is full, a red bar stays up and lets you try again. Before, the journal could say Saved on this phone when it wasn't.","If your saved data is ever damaged, it is set aside instead of being overwritten, and the app leads you to an automatic copy to restore."]},
  {"id":"2026-12-23","items":["Advent week 4, Love: What We Could Not Do, God Did, is written from the Dec 20 sermon, with a full seven days (Programs, Advent)."]},
  {"id":"2026-12-15e","items":["Lectio 365 now reminds you to open the app each day, with a link to get the app if you don’t have it (Today, Prayer).","You can add the Daily Office from the Book of Common Prayer: Morning, Midday or Evening Prayer for the time of day (Settings, Prayer)."]},
  {"id":"2026-12-15d","items":["A sermon week that hasn’t been preached yet now shows as Coming soon instead of a draft. Advent week 4, Love, is written after the Dec 20 sermon (Programs, Advent)."]},
@@ -869,7 +898,8 @@ IronTour.init({app:'iron-soul',label:"Iron Soul",tabSel:"button[data-tab=\"%\"]"
 const KEY='ironsoul';
 const DEF_SET={parts:{read:true,pray:true,journal:true},len:'std',pm:'both',ver:'ESV',partners:false,bcp:false,theme:'auto'};
 let S;
-try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+{let raw=null;try{raw=localStorage.getItem(KEY);S=JSON.parse(raw||'null')}catch(e){S=null}
+  if(raw&&raw!=='null'&&(!S||typeof S!=='object'||Array.isArray(S))){IronSafe.setAside(KEY,raw);S=null}}   // set aside before the first save can overwrite it
 const FIRST_RUN=!S;
 if(!S||typeof S!=='object')S={};
 const norm=()=>{
@@ -907,7 +937,8 @@ const migrate=d=>{d.mig=d.mig&&typeof d.mig==='object'?d.mig:{};d.ent=d.ent&&typ
   return d};
 const needMig=d=>!d.mig||RESHAPE.some(x=>!d.mig[x[0]])||!d.mig.d7;
 norm();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save on this phone. Storage may be full.')}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));IronSafe.ok();return true}catch(e){IronSafe.fail();return false}};
+IronSafe.init({retry:()=>{const ok=save(),s=document.getElementById('jSaved');if(ok&&s&&s.textContent)s.textContent='Saved on this phone'},open(){showTab('set');const b=document.getElementById('ibPanel');for(let d=b&&b.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;IronBackup.render();if(b)setTimeout(()=>b.scrollIntoView({block:'start'}),60)}});IronSafe.damaged(KEY);
 if(needMig(S)){migrate(S);if(!FIRST_RUN)save()}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 
@@ -1247,7 +1278,8 @@ const render=()=>{checkAch();applyTheme();
   if(tab==='today')renderToday();else if(tab==='programs')renderPrograms();else if(tab==='journal')renderJournal();else if(tab==='awards')renderAwards();else renderSet()};
 
 /* ---------- toast ---------- */
-let tT;const toast=(msg)=>{$('toastT').textContent=msg;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),3200)};
+let tT;const toast=(msg)=>{if(IronSafe.failing())return;   // the red bar says it wasn't saved; don't say it was
+  $('toastT').textContent=msg;$('toast').classList.add('on');clearTimeout(tT);tT=setTimeout(()=>$('toast').classList.remove('on'),3200)};
 
 /* ---------- events ---------- */
 document.addEventListener('click',ev=>{
@@ -1288,7 +1320,7 @@ document.addEventListener('input',ev=>{
   if(t.dataset&&t.dataset.pnote){const x=S.prayers.find(p=>p.id===t.dataset.pnote);if(x){x.note=t.value.slice(0,4000);clearTimeout(pnT);pnT=setTimeout(save,400)}return}
   if(!t.dataset||!t.dataset.k)return;
   const [pid,i]=t.dataset.k.split(':');const e=entW(pid,Number(i));e[t.dataset.f]=t.value.slice(0,20000);e.touched=todayK();
-  clearTimeout(jT);jT=setTimeout(()=>{save();const s=$('jSaved');if(s)s.textContent='Saved on this phone'},400);
+  clearTimeout(jT);jT=setTimeout(()=>{const ok=save(),s=$('jSaved');if(s)s.textContent=ok?'Saved on this phone':'NOT saved yet. See the message at the top.'},400);
 });
 $('pAdd').addEventListener('keydown',e=>{if(e.key==='Enter')addPrayer()});
 const addPrayer=()=>{const v=$('pAdd').value.trim();if(!v)return;S.prayers.unshift({id:uid(),t:v.slice(0,140),ts:Date.now()});$('pAdd').value='';save();render()};
@@ -1309,7 +1341,7 @@ const merge=(d)=>{
   Object.entries(d.ach||{}).forEach(([k,v])=>{if(!S.ach[k])S.ach[k]=v});
   if(!S.cur&&S.runs[0])S.cur=S.runs[0].rid;
 };
-const restore=f=>{const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);if(j.app!=='iron-soul')throw new Error('app');merge(j.data);norm();save();render();$('bkMsg').textContent='Backup restored and merged.'}catch(e){$('bkMsg').textContent='That file is not an Iron Soul backup.'}};rd.readAsText(f)};
+const restore=f=>{const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);if(j.app!=='iron-soul')throw new Error('app');merge(j.data);norm();const ok=save();render();$('bkMsg').textContent=ok?'Backup restored and merged.':'NOT saved. See the message at the top.'}catch(e){$('bkMsg').textContent='That file is not an Iron Soul backup.'}};rd.readAsText(f)};
 
 /* ---------- start ---------- */
 // Re-render when the date changes (app left open overnight, or reopened from the background).
