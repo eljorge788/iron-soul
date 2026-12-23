@@ -1,11 +1,11 @@
-/* Advent 2026: 4 weeks from Nov 29. Weeks 1-3 are written from the discussion guides (Hope, Peace, Joy); every week has 7 days
-   (days 6-7 of weeks 1-2 added Dec 15: one more passage, then a rest day). Week 4 (Love) is a Coming soon week (soon:true, no days) until that sermon is preached; then its 7 days are written in place. */
+/* Advent 2026: 4 weeks from Nov 29. All four weeks are written from the discussion guides (Hope, Peace, Joy, Love); every week has 7 days
+   (days 6-7 of weeks 1-2 added Dec 15: one more passage, then a rest day). */
 (window.IS_PROGRAMS = window.IS_PROGRAMS || []).push({
   id: 'advent26',
   name: 'Advent: Hope, Peace, Joy, Love',
   kind: 'season',
   when: 'Advent · Nov 29 – Dec 24, 2026',
-  desc: 'Four weeks toward Christmas. Advent is a beckoning, like church bells calling a town to gather. Look up: the light always reaches us. Peace is the presence of Jesus in the trouble. Joy can show up in the waiting. Then love.',
+  desc: 'Four weeks toward Christmas. Advent is a beckoning, like church bells calling a town to gather. Look up: the light always reaches us. Peace is the presence of Jesus in the trouble. Joy can show up in the waiting. And love is what God did when we could not.',
   art: 'candle',
   weeks: [
     { t: 'Hope: Look Up', ref: 'Isaiah 9:2-7', by: 'Pastor Andrew', days: [
@@ -138,6 +138,53 @@
         j2: 'Who could you invite to join you on Christmas Eve, or bring joy to this week?',
         go: 'Devote Daily (John 15:5): each evening, write down one piece of evidence you saw of God that day. Engage Missionally (Matthew 28:19-20): drop off your CASA gifts (due Wednesday, Dec 16), and invite someone to join us Christmas Eve at 4:30.' }
     ]},
-    { t: 'Love', soon: 'After the Dec 20 sermon', days: [] }
+    { t: 'Love: What We Could Not Do, God Did', ref: 'Romans 8:3', by: 'Pastor John', days: [
+      { t: 'The wide-open receiver', ref: 'Romans 7:15-25',
+        r: ['Pastor John opened with a painful football memory: the receiver is wide open, and he drops the ball in the end zone. We all know the feeling. We’re made in God’s image, so we long to create, fix, and steward. Then we hit the wall.',
+            'Paul knew that wall too. He wanted to do what was right and couldn’t get there on his own. That tension is the darkness Advent names, and it’s where the good news begins.'],
+        q: { x: 'Sometimes you know what to do and you just can’t do it.', by: 'Pastor John' },
+        p: 'God of all ages, I confess there is so much I cannot do. I’ve hit the wall again here: (name it). Meet me in the place where I keep dropping the ball. In Jesus’ name, amen.',
+        j: 'Where have you hit that wall, knowing what you should do or change but finding you simply can’t get there on your own?' },
+      { t: 'God did', ref: 'Romans 8:1-4', v: 'For what the law was powerless to do because it was weakened by the flesh, God did by sending his own Son…', ver: 'NIV (Romans 8:3)',
+        r: ['Romans 8:3 gives us two words to hold on to: God did. The love we need is a love we can’t produce on our own, so God sent his Son.',
+            'Our desire to create, fix, and steward comes from God. But when we hit our limits, it can turn into control, worry, or condemnation. Those are heavy things to carry, and we can hand them over.'],
+        q: { x: 'That’s really the whole purpose of my short talk with you today… what we cannot do, God did.', by: 'Pastor John' },
+        p: 'Father, I can’t fix every problem, control every outcome, or make myself good. But what I could not do, you did. I hand this place over to you today: (name it). In Jesus’ name, amen.',
+        j: 'Control, worry, or condemnation: which of those three shows up most in you when you hit your limits?',
+        j2: 'What would it look like to hand that place over and say, “God did”?' },
+      { t: 'A light has dawned', ref: 'Isaiah 9:2-7', v: 'The people walking in darkness have seen a great light; on those living in the land of deep darkness a light has dawned.', ver: 'NIV (Isaiah 9:2)',
+        r: ['Isaiah wrote as if the light had already dawned, centuries before Jesus came. To God, who isn’t bound by time, it already had.',
+            'Pastor John told his daughter that her one prayer is always before God, just like his grandmother’s prayers still are. Your prayers aren’t lost in the waiting. God still holds every one.'],
+        p: 'Eternal God, you see the dawn while I’m still sitting in the dark. Thank you that my prayers are always before you, even the ones I prayed long ago. Help me trust you with the waiting. In Jesus’ name, amen.',
+        j: 'If every prayer you’ve prayed is still before God, how does that change the way you think about your prayers, or about waiting?',
+        j2: 'Whose prayers for you might still be before God today?' },
+      { t: 'You will always know the love', ref: 'Romans 8:35-39',
+        r: ['We want answers. We push for them, lie awake over them, and sometimes they don’t come. Pastor John was honest about that. We may not get all the answers, but we will always have God’s love.',
+            'Paul made a long list of things that might come between us and the love of God, and he found that nothing on it can. When you can’t lean on an answer, you can lean on him.'],
+        q: { x: 'You won’t know the answers, but you will always know the love. The love will not change for you. Everything else will change.', by: 'Pastor John' },
+        p: 'Father, you know the answers I’ve been pushing for. If they don’t come today, let your love be enough to lean on. When everything else changes, thank you that your love for me will not. In Jesus’ name, amen.',
+        j: 'Where in your life right now are you pushing for answers? What might change if you leaned on his love in that place instead?' },
+      { t: 'Jesus came to us', ref: 'John 1:1-14', v: 'So the Word became human and made his home among us. He was full of unfailing love and faithfulness.', ver: 'NLT (John 1:14)',
+        r: ['The first thing John tells us about the Word made flesh is that he came full of unfailing love and faithfulness. The gospel isn’t a come-to-Jesus meeting. It’s a Jesus-came-to-us meeting.',
+            'Still, we run from the light, afraid of what it will show. But the one who sees all of it is the one who came to make his home with us.'],
+        q: { x: 'We are more sinful and flawed in ourselves than we ever dared believe, yet at the very same time we are more loved and accepted in Jesus Christ than we ever dared hope.', by: 'Tim Keller, quoted by Pastor John' },
+        p: 'Jesus, thank you for coming to us, full of unfailing love and faithfulness, into our darkness. Help me stop running from your light and start trusting your love. In Jesus’ name, amen.',
+        j: 'Which half of Tim Keller’s quote is harder for you to believe: that you’re more flawed than you dared believe, or more loved than you dared hope?',
+        j2: 'Why might we fear God’s light more than we trust his love?' },
+      { t: 'New every morning', ref: 'Lamentations 3:19-26', v: 'Because of the Lord’s great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness.', ver: 'NIV (Lamentations 3:22-23)',
+        r: ['Pastor John said that when his daughter leaves for college, he’ll wake up thinking of her. Our Father wakes up thinking of us, loving each of us as if we were an only child.',
+            'You don’t have to earn tomorrow’s mercy tonight. It will be there when you open your eyes.'],
+        q: { x: 'You might not be doing it perfectly, but God loves you perfectly.', by: 'Pastor John' },
+        p: 'Father, thank you that your compassions never fail. Let me wake each morning expecting your mercy, and come boldly to you when I fall short. In Jesus’ name, amen.',
+        j: 'What would it look like to expect God’s love tomorrow morning instead of trying to earn it?' },
+      { t: 'Live it: God did', ref: 'John 3:16-21', v: 'For God so [greatly] loved and dearly prized the world, that He [even] gave His [One and] only begotten Son…', ver: 'AMP (John 3:16)',
+        r: ['Look back over the week. We dropped the ball. God did what we couldn’t. The light has dawned. The love will not change. Jesus came to us, and his mercy is new every morning.',
+            'Love is the last candle before the Christ candle. Rest in that love today, then carry it to someone else. To be changed by Christ, to love like Christ.'],
+        q: { x: 'The Christian does not think God will love us because we are good, but that God will make us good because He loves us.', by: 'C.S. Lewis, quoted by Pastor John' },
+        p: 'God of all ages, we confess there is so much we cannot do. But what we could not do, you did. Thank you for sending Jesus, full of unfailing love and faithfulness, into our darkness. Help us stop running from your light and start trusting your love. Be born in us with that same love and light, that our song may blend with all the choirs of heaven and earth. In Jesus’ name, amen.',
+        j: 'Where did you see this week that God did what you could not do?',
+        j2: 'Who needs to hear that Jesus came to us? How could you carry his love to them this week?',
+        go: 'Devote Daily (John 15:5): read Lamentations 3:22-23 each morning for the next week before you check your phone, and pray, “O come, Emmanuel, be born again in me this Christmas.” Engage Missionally (Matthew 28:19-20): invite family, a neighbor, or a friend to come to church with you, whether or not they have a church home.' }
+    ]}
   ]
 });
